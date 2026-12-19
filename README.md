@@ -4,8 +4,11 @@ Three-way matching of purchase orders, supplier invoices and goods received note
 agents read the documents and explain the problems; deterministic Python decides every
 match; a human approves every exception.
 
-**Live demo:** not deployed yet. [docs/deployment.md](docs/deployment.md) has the
-one-time setup.
+**Live demo:** <https://tally-recon.onrender.com>. It runs on Render's free plan, so the
+first request after a quiet spell takes about a minute while the service starts. The
+eight samples replay recorded model output. Uploads call `openai/gpt-oss-120b` on
+Groq's free plan, which allows only a few runs a day
+([docs/deployment.md](docs/deployment.md#51-running-the-model-for-free)).
 
 ## The problem
 
