@@ -80,10 +80,17 @@ def test_secrets_are_never_given_values_in_the_blueprint() -> None:
             assert var == {"key": var["key"], "sync": False}
 
 
+RENDER_DEFAULT_SHUTDOWN_DELAY_S = 30  # Render's default; the free plan cannot change it
+
+
 def test_render_shutdown_window_outlasts_the_apps_grace_period() -> None:
+    """uvicorn waits SHUTDOWN_GRACE_S + 5 (see __main__); Render must not SIGKILL sooner."""
     (web,) = [s for s in blueprint()["services"] if s["type"] == "web"]
     grace = next(float(v["value"]) for v in web["envVars"] if v["key"] == "SHUTDOWN_GRACE_S")
-    assert web["maxShutdownDelaySeconds"] > grace
+    if web["plan"] == "free":
+        assert "maxShutdownDelaySeconds" not in web  # rejected by Render on the free plan
+    delay = web.get("maxShutdownDelaySeconds", RENDER_DEFAULT_SHUTDOWN_DELAY_S)
+    assert delay > grace + 5
 
 
 def test_render_database_is_private_and_matches_the_reference() -> None:

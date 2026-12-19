@@ -22,7 +22,8 @@ services:
     dockerContext: .
     healthCheckPath: /readyz          # database reachable and schema at head
     autoDeployTrigger: "off"          # CI deploys via the deploy hook
-    maxShutdownDelaySeconds: 30       # > SHUTDOWN_GRACE_S, so runs record "interrupted"
+    # maxShutdownDelaySeconds is not allowed on the free plan; Render's default (30 s) still
+    # outlasts SHUTDOWN_GRACE_S + 5, so in-flight runs record "interrupted" on redeploy.
     envVars:
       - key: APP_ENV
         value: production
