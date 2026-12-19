@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tally Reconciliation</title>
+  <meta name="description" content="Three-way matching of purchase orders, supplier invoices and goods receipts. Models read the documents and explain mismatches; a person decides every exception.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/">Tally Reconciliation</a>
+    <nav class="masthead-nav" aria-label="Sections">
+      <a href="/#samples">Samples</a>
+      <a href="/#upload">Upload</a>
+      <a href="/#history">Recent runs</a>
+      <a class="hidden" id="new-run" href="/">New run</a>
+    </nav>
+  </header>
+
+  <div class="strip hidden" id="banner" role="note"></div>
+
+  <main id="app">
+    <!-- ===================================================================== start -->
+    <div id="start" class="hidden">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Accounts payable · three-way match</p>
+          <h1>Check a supplier invoice against its purchase order and goods receipt, then decide each mismatch yourself.</h1>
+          <p class="lede">
+            Upload the three PDFs. A model reads the fields; plain Python does the matching and
+            the arithmetic, so a price more than 2% off the PO, or a quantity billed but never
+            received, is caught the same way every time. For each mismatch a second model
+            writes a short explanation, which is checked against the matcher's numbers before
+            you see it. You approve, reject or override each one, and the system drafts the
+            email to the supplier. It never sends it.
+          </p>
+          <dl class="spec">
+            <div><dt class="mono">8 + 3</dt><dd>three-way match checks, plus data-quality checks</dd></div>
+            <div><dt class="mono">0</dt><dd>emails sent; every email is a draft</dd></div>
+            <div><dt class="mono">1</dt><dd>hash-chained audit trail per run</dd></div>
+          </dl>
+        </div>
+
+        <figure class="trace" aria-labelledby="trace-caption">
+          <figcaption id="trace-caption">
+            <span class="mono">GET /api/runs/{id}/events</span>
+            <span>Sample “Several issues at once”; the reviewer approved all three items.</span>
+          </figcaption>
+          <ol class="trace-log" tabindex="0" aria-label="Example event log">
+            <li><span>01</span><span>run</span><span>Run started</span></li>
+            <li><span>03</span><span>intake</span><span>3/3 documents accepted; 1 redaction(s); 0 suspected instruction(s) neutralised</span></li>
+            <li><span>05</span><span>extraction</span><span>3/3 documents extracted</span></li>
+            <li><span>07</span><span>matching</span><span>exceptions: 3 discrepancies (arithmetic_error x1, item_not_on_po x1, quantity_variance x1)</span></li>
+            <li><span>09</span><span>analyze</span><span>round 1: 3/3 analyses produced</span></li>
+            <li><span>11</span><span>verify</span><span>round 1: 3/3 analyses passed verification</span></li>
+            <li><span>13</span><span>prepare_review</span><span>3 item(s) awaiting approval; 0 need full human review</span></li>
+            <li class="pause"><span>14</span><span>approval_gate</span><span>3 item(s) need a decision</span></li>
+            <li class="human"><span>15</span><span>reviewer</span><span>Decision recorded: approve</span></li>
+            <li class="human"><span>16</span><span>reviewer</span><span>Decision recorded: approve</span></li>
+            <li class="human"><span>17</span><span>reviewer</span><span>Decision recorded: approve</span></li>
+            <li><span>18</span><span>approval_gate</span><span>3 decision(s) applied (held: 3)</span></li>
+            <li><span>20</span><span>communicate</span><span>vendor email drafted (llm) covering 3 item(s); not sent</span></li>
+            <li><span>23</span><span>finalize</span><span>3 exception(s) reviewed: 3 held. Vendor email drafted.</span></li>
+          </ol>
+          <p class="trace-note">Node-start events left out. The run pauses at event 14 until a person decides.</p>
+        </figure>
+      </section>
+
+      <section class="ruled" aria-labelledby="flow-title">
+        <div class="ruled-head">
+          <h2 id="flow-title">How a run moves</h2>
+          <p class="muted">Which steps call a model and which are plain code. A model never decides whether something matches.</p>
+        </div>
+        <div class="flow" role="img" aria-label="Pipeline: intake (code), extraction (model), matching (code), analyst (model) checked by verifier (code), approval gate (person), communication (model, draft only), audit trail (code).">
+<pre class="flow-diagram">  PDFs
+   │
+   ▼
+ intake ──────────▶ extraction ───────▶ matching ──────────▶ analyst ◀────▶ verifier
+ <span class="k-code">code</span>               <span class="k-model">model</span>               <span class="k-code">code</span>                 <span class="k-model">model</span>          <span class="k-code">code</span>
+ type, size,        reads fields;       3-way match,         explains a     every number
+ redaction,         output must fit     price ±2%,           mismatch       must be a
+ injection screen   a strict schema     quantity exact       from facts     matcher fact
+                                                                            (one retry)
+                                                                                │
+                                                                                ▼
+ audit trail ◀────── communication ◀─────────────────────────────────────── approval gate
+ <span class="k-code">code</span>                <span class="k-model">model</span>                                                  <span class="k-human">person</span>
+ append-only,        drafts the email;                                      approve · reject ·
+ hash-chained        never sends it                                         override + comment</pre>
+        </div>
+      </section>
+
+      <section class="ruled" id="samples" aria-labelledby="samples-title">
+        <div class="ruled-head">
+          <h2 id="samples-title">Run a sample</h2>
+          <p class="muted" id="samples-note"></p>
+        </div>
+        <div>
+          <ol class="rows sample-list" id="sample-list"></ol>
+          <p class="form-error" id="sample-error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="ruled" id="upload" aria-labelledby="upload-title">
+        <div class="ruled-head">
+          <h2 id="upload-title">Upload your own</h2>
+          <p class="muted">PDFs with a text layer. A missing purchase order or goods receipt is reported as a finding, not an error.</p>
+        </div>
+        <form class="upload" id="upload-form" novalidate>
+          <label class="file-row">
+            <span class="file-label">Invoice <span class="req">required</span></span>
+            <input type="file" name="invoice" accept="application/pdf,.pdf" required>
+          </label>
+          <label class="file-row">
+            <span class="file-label">Purchase order</span>
+            <input type="file" name="purchase_order" accept="application/pdf,.pdf">
+          </label>
+          <label class="file-row">
+            <span class="file-label">Goods receipt note</span>
+            <input type="file" name="goods_receipt" accept="application/pdf,.pdf">
+          </label>
+          <p class="muted small" id="upload-limits"></p>
+          <div class="form-row">
+            <button type="submit" class="button primary">Reconcile</button>
+            <span class="form-error" id="upload-error" role="alert"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="ruled" id="history" aria-labelledby="history-title">
+        <div class="ruled-head">
+          <h2 id="history-title">Recent runs</h2>
+          <p class="muted">Runs started or opened in this browser. Stored on this device only; other visitors can't see them.</p>
+        </div>
+        <div>
+          <ol class="rows history-list" id="history-list"></ol>
+          <p class="muted" id="history-empty">No runs yet. Start a sample above.</p>
+          <button class="button quiet small hidden" id="history-clear" type="button">Clear this list</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================= run -->
+    <div id="run" class="hidden" aria-live="polite">
+      <section class="run-head">
+        <div>
+          <p class="eyebrow"><a href="/#history">← Recent runs</a></p>
+          <h1 id="run-title">Run</h1>
+          <p class="mono small muted" id="run-meta"></p>
+        </div>
+        <div class="run-actions">
+          <span class="status" id="run-status"></span>
+          <button class="button quiet hidden" id="cancel-run" type="button">Cancel run</button>
+        </div>
+      </section>
+      <p class="notice hidden" id="run-notice" role="status"></p>
+
+      <div class="run-layout">
+        <aside class="log-panel" aria-labelledby="timeline-title">
+          <h2 id="timeline-title" class="label">Event log</h2>
+          <ol class="log" id="timeline"></ol>
+        </aside>
+
+        <div class="run-main">
+          <section class="block" id="summary-card" hidden>
+            <h2 class="label">Outcome</h2>
+            <p class="outcome" id="summary"></p>
+            <dl class="stats" id="usage"></dl>
+          </section>
+
+          <section class="block" aria-labelledby="docs-title">
+            <h2 class="label" id="docs-title">Documents</h2>
+            <div class="doc-grid" id="documents"><p class="muted">Waiting for intake…</p></div>
+          </section>
+
+          <section class="block" aria-labelledby="match-title">
+            <h2 class="label" id="match-title">Three-way match</h2>
+            <div id="match"><p class="muted">Waiting for extraction…</p></div>
+          </section>
+
+          <section class="block" aria-labelledby="review-title">
+            <div class="block-head">
+              <h2 class="label" id="review-title">Review</h2>
+              <span class="mono small muted" id="review-progress"></span>
+            </div>
+            <div id="review"><p class="muted">Exceptions appear here for your decision.</p></div>
+            <div class="form-row hidden" id="finalize-row">
+              <button class="button primary" id="finalize" type="button" disabled>Finalize decisions</button>
+              <span class="form-error" id="finalize-error" role="alert"></span>
+            </div>
+          </section>
+
+          <section class="block" id="email-card" hidden aria-labelledby="email-title">
+            <div class="block-head">
+              <h2 class="label" id="email-title">Vendor email</h2>
+              <span class="tag">draft · not sent</span>
+            </div>
+            <p class="muted small" id="email-meta"></p>
+            <p class="email-subject" id="email-subject"></p>
+            <pre class="email-body" id="email-body"></pre>
+            <button class="button quiet" id="copy-email" type="button">Copy to clipboard</button>
+          </section>
+
+          <section class="block" id="errors-card" hidden aria-labelledby="errors-title">
+            <h2 class="label" id="errors-title">What did not go to plan</h2>
+            <ul class="error-list" id="errors"></ul>
+          </section>
+
+          <details class="block" id="audit-card">
+            <summary><h2 class="label">Audit trail</h2> <span class="mono small muted" id="audit-state"></span></summary>
+            <div class="table-wrap"><table class="table" id="audit"></table></div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section id="fatal" class="hidden fatal">
+      <h1>Something went wrong</h1>
+      <p id="fatal-message"></p>
+      <a class="button primary" href="/">Start over</a>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>
+      Matching and arithmetic are deterministic Python. Models only read fields and explain
+      results, and every model output is validated against a schema before use. Text inside
+      uploaded documents is treated as data, never as instructions.
+    </p>
+    <p class="mono small"><a href="/api/openapi.json">/api/openapi.json</a></p>
+  </footer>
+</body>
+</html>

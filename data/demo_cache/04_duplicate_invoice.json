@@ -1,0 +1,653 @@
+{
+  "sample_id": "04_duplicate_invoice",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "12f6e42ac1b42da2826a4b7b01d9bdb7d4bb4ef99c70d4a7b1a5b14a249c0dec",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "Possible duplicate: an earlier invoice from this vendor (TSP38540) matches on same invoice number. Please review before payment.",
+        "severity": "high",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "basis",
+            "value": "same invoice number"
+          },
+          {
+            "key": "invoice.total",
+            "value": "1972.19"
+          },
+          {
+            "key": "prior.invoice_date",
+            "value": "2026-05-05"
+          }
+        ]
+      }
+    },
+    {
+      "key": "7e4726714334ecd6e4ee1c27c21c9c84728955801fc0dda966773338ad822e5c",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Thamesgate Safety Products Ltd",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-87146",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "17/07/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "GBP",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1,643.49",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "328.70",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "1,972.19",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "SAF-5001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety helmet, ratchet, white",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "5.48",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "137.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5027",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Ear plugs, corded",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "12.96",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "648.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5014",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety goggles, anti-fog",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "2.98",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "74.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5048",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Floor marking tape 50 mm, yellow",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "roll",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "6.25",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "312.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5033",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety shoes, steel toe, size 9",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "12",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pair",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "28.55",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "342.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hi-vis vest, class 2",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "3.86",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "7.72",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5041",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "First aid kit, 50 person",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "40.39",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "121.17",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "c3366d6329df383f877b8ffbd09bb9e9f889293f4d232354cc16e3792b179b0a",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Thamesgate Safety Products Ltd",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-87146",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "TSP38540",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "27/07/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "GBP",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1,643.49",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "328.70",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "1,972.19",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "SAF-5001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety helmet, ratchet, white",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "5.48",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "137.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5027",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Ear plugs, corded",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "12.96",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "648.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5014",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety goggles, anti-fog",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "2.98",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "74.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5048",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Floor marking tape 50 mm, yellow",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "roll",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "6.25",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "312.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5033",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety shoes, steel toe, size 9",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "12",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pair",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "28.55",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "342.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hi-vis vest, class 2",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "3.86",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "7.72",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5041",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "First aid kit, 50 person",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "40.39",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "121.17",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "c9fa23385f3d18265022e4c909ec5837c70a82d1aafe9c97fbe99785f87c0c16",
+      "schema_name": "LLMEmailDraft",
+      "node": "communication",
+      "model": "offline-oracle",
+      "response": {
+        "subject": "Invoice TSP38540: queries",
+        "body": "Dear Thamesgate Safety Products Ltd,\n\nRegarding invoice TSP38540:\n- Possible duplicate: an earlier invoice from this vendor (TSP38540) matches on same invoice number.\n\nRegards,\nAccounts Payable",
+        "cited_facts": [
+          {
+            "key": "invoice.currency",
+            "value": "GBP"
+          },
+          {
+            "key": "invoice.invoice_date",
+            "value": "2026-07-27"
+          }
+        ]
+      }
+    },
+    {
+      "key": "f1ceda43f00d35f17001ae0a8e44703b5a2b12e27784b31e5a1ffa1965d54b06",
+      "schema_name": "LLMGoodsReceipt",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "goods_receipt",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Thamesgate Safety Products Ltd",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-87146",
+          "confidence": "high"
+        },
+        "grn_number": {
+          "value": "GRN-743274",
+          "confidence": "high"
+        },
+        "received_date": {
+          "value": "2026-07-29",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "SAF-5001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety helmet, ratchet, white",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5027",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Ear plugs, corded",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5014",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety goggles, anti-fog",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5048",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Floor marking tape 50 mm, yellow",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "roll",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5033",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety shoes, steel toe, size 9",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "12",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pair",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hi-vis vest, class 2",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5041",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "First aid kit, 50 person",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

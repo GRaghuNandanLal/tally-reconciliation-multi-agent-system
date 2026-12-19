@@ -1,0 +1,25 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "INR",
+      "invoice_date": "2026-04-18",
+      "invoice_number": "KIS/2026/89345",
+      "total": "13659.06",
+      "vendor_key": "kaveri industrial supplies"
+    },
+    {
+      "currency": "EUR",
+      "invoice_date": "2026-06-29",
+      "invoice_number": "MW069813",
+      "total": "7982.90",
+      "vendor_key": "moselwerk elektrotechnik"
+    },
+    {
+      "currency": "GBP",
+      "invoice_date": "2026-05-05",
+      "invoice_number": "TSP38540",
+      "total": "1972.19",
+      "vendor_key": "thamesgate safety products"
+    }
+  ]
+}

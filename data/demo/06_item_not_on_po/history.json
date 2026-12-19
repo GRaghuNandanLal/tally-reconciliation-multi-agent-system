@@ -1,0 +1,32 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "INR",
+      "invoice_date": "2025-11-28",
+      "invoice_number": "KIS/2026/46960",
+      "total": "10231.88",
+      "vendor_key": "kaveri industrial supplies"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2026-01-13",
+      "invoice_number": "PLS-39968",
+      "total": "13579.29",
+      "vendor_key": "pinecrest lab supply"
+    },
+    {
+      "currency": "GBP",
+      "invoice_date": "2025-07-29",
+      "invoice_number": "NF/2026/18352",
+      "total": "32521.62",
+      "vendor_key": "northfell office lab"
+    },
+    {
+      "currency": "GBP",
+      "invoice_date": "2026-06-14",
+      "invoice_number": "TSP58529",
+      "total": "7300.13",
+      "vendor_key": "thamesgate safety products"
+    }
+  ]
+}

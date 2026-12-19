@@ -1,0 +1,32 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "EUR",
+      "invoice_date": "2025-10-19",
+      "invoice_number": "MW064271",
+      "total": "33605.70",
+      "vendor_key": "moselwerk elektrotechnik"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2025-12-20",
+      "invoice_number": "IEC/INV/59485",
+      "total": "49279.83",
+      "vendor_key": "indus electricals controls"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2025-10-18",
+      "invoice_number": "CRT012186",
+      "total": "17382.02",
+      "vendor_key": "cobalt ridge tooling"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2026-01-12",
+      "invoice_number": "IEC/INV/00145",
+      "total": "38975.94",
+      "vendor_key": "indus electricals controls"
+    }
+  ]
+}

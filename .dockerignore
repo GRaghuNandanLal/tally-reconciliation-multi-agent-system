@@ -1,0 +1,18 @@
+# Allow-list: the build context holds only what the Dockerfile copies.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!alembic.ini
+!migrations/
+!data/demo/
+!data/demo_cache/
+!docker/entrypoint.sh
+
+# Never, even inside allowed folders
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store
+.env
+.env.*

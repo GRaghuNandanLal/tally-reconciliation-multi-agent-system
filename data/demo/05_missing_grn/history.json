@@ -1,0 +1,18 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "GBP",
+      "invoice_date": "2025-12-03",
+      "invoice_number": "NF/2026/87946",
+      "total": "25865.97",
+      "vendor_key": "northfell office lab"
+    },
+    {
+      "currency": "GBP",
+      "invoice_date": "2025-06-02",
+      "invoice_number": "TSP26142",
+      "total": "7200.11",
+      "vendor_key": "thamesgate safety products"
+    }
+  ]
+}

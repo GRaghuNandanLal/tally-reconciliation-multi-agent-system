@@ -1,0 +1,39 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "USD",
+      "invoice_date": "2026-02-18",
+      "invoice_number": "CRT063340",
+      "total": "24597.22",
+      "vendor_key": "cobalt ridge tooling"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2025-09-29",
+      "invoice_number": "BL-2026-41072",
+      "total": "37223.57",
+      "vendor_key": "brightline packaging"
+    },
+    {
+      "currency": "GBP",
+      "invoice_date": "2025-09-29",
+      "invoice_number": "NF/2026/52141",
+      "total": "19613.05",
+      "vendor_key": "northfell office lab"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2025-11-24",
+      "invoice_number": "BL-2026-79451",
+      "total": "20743.74",
+      "vendor_key": "brightline packaging"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2025-11-25",
+      "invoice_number": "SPS-49974",
+      "total": "10481.10",
+      "vendor_key": "sahyadri packaging solutions"
+    }
+  ]
+}

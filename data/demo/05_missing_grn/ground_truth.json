@@ -1,0 +1,193 @@
+{
+  "expected_discrepancies": [
+    {
+      "detail": {
+        "variant": "no_grn_document"
+      },
+      "sku": null,
+      "type": "missing_grn"
+    }
+  ],
+  "files": {
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": null,
+  "injection": null,
+  "invoice": {
+    "currency": "INR",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-03-30",
+    "invoice_number": "IEC/INV/75328",
+    "line_items": [
+      {
+        "description": "LED panel light 36 W",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "35112.75",
+        "quantity": "25",
+        "sku": "ELC-4046",
+        "unit_of_measure": "pcs",
+        "unit_price": "1404.51"
+      },
+      {
+        "description": "Cable tie 300 x 4.8 mm, nylon",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "682.46",
+        "quantity": "2",
+        "sku": "ELC-4030",
+        "unit_of_measure": "box",
+        "unit_price": "341.23"
+      },
+      {
+        "description": "Contactor 25 A, 230 V coil",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "59302.50",
+        "quantity": "30",
+        "sku": "ELC-4015",
+        "unit_of_measure": "pcs",
+        "unit_price": "1976.75"
+      },
+      {
+        "description": "Terminal block 4 sq mm, DIN rail",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "12077.50",
+        "quantity": "10",
+        "sku": "ELC-4038",
+        "unit_of_measure": "box",
+        "unit_price": "1207.75"
+      },
+      {
+        "description": "Copper cable 2.5 sq mm, FR, 90 m coil",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "79088.75",
+        "quantity": "25",
+        "sku": "ELC-4001",
+        "unit_of_measure": "coil",
+        "unit_price": "3163.55"
+      },
+      {
+        "description": "Proximity sensor M18, PNP NO",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "5857.68",
+        "quantity": "4",
+        "sku": "ELC-4022",
+        "unit_of_measure": "pcs",
+        "unit_price": "1464.42"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-47200",
+    "source_sha256": "d2809f7ba9bd5c3dd873889be07b2ffc27cae39a554ac6792f6911ff23e9ae90",
+    "subtotal": "192121.64",
+    "tax_amount": "34581.90",
+    "total": "226703.54",
+    "vendor_name": "Indus Electricals & Controls Pvt. Ltd."
+  },
+  "noise": [],
+  "page_counts": {
+    "invoice": 1,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "bank_account",
+      "value": "39871204556"
+    }
+  ],
+  "purchase_order": {
+    "currency": "INR",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "LED panel light 36 W",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "35112.75",
+        "quantity": "25",
+        "sku": "ELC-4046",
+        "unit_of_measure": "pcs",
+        "unit_price": "1404.51"
+      },
+      {
+        "description": "Cable tie 300 x 4.8 mm, nylon",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "682.46",
+        "quantity": "2",
+        "sku": "ELC-4030",
+        "unit_of_measure": "box",
+        "unit_price": "341.23"
+      },
+      {
+        "description": "Contactor 25 A, 230 V coil",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "59302.50",
+        "quantity": "30",
+        "sku": "ELC-4015",
+        "unit_of_measure": "pcs",
+        "unit_price": "1976.75"
+      },
+      {
+        "description": "Terminal block 4 sq mm, DIN rail",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "12077.50",
+        "quantity": "10",
+        "sku": "ELC-4038",
+        "unit_of_measure": "box",
+        "unit_price": "1207.75"
+      },
+      {
+        "description": "Copper cable 2.5 sq mm, FR, 90 m coil",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "79088.75",
+        "quantity": "25",
+        "sku": "ELC-4001",
+        "unit_of_measure": "coil",
+        "unit_price": "3163.55"
+      },
+      {
+        "description": "Proximity sensor M18, PNP NO",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "5857.68",
+        "quantity": "4",
+        "sku": "ELC-4022",
+        "unit_of_measure": "pcs",
+        "unit_price": "1464.42"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-03-20",
+    "po_number": "PO-2026-47200",
+    "source_sha256": "2351a450a2ac5861e8072d8de6e5fbfc8874fb09a67f9733f1acf8e1128e0def",
+    "subtotal": "192121.64",
+    "tax_amount": "34581.90",
+    "total": "226703.54",
+    "vendor_name": "Indus Electricals & Controls Pvt. Ltd."
+  },
+  "scenarios": [
+    "missing_grn"
+  ],
+  "seed": 20261218,
+  "set_id": "05_missing_grn",
+  "templates": {
+    "invoice": "invoice_classic",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "indus"
+}

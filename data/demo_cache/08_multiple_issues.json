@@ -1,0 +1,677 @@
+{
+  "sample_id": "08_multiple_issues",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "782120f9d2dea5cc2b210d165d2868316dd1455ba17b999b600ed7c2c622a326",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Moselwerk Elektrotechnik AG",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-89848",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "MW072901",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "05.03.2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1.369,96",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "260,29",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "1.630,25",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "ELC-4060",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Emergency stop push button 40 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "40",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Stk",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "8,58",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "343,20",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5009",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Nitrile gloves, size L",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Karton",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "6,99",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "41,94",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hi-vis vest, class 2",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "40",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Stk",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "4,02",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "160,80",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety helmet, ratchet, white",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "60",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Stk",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "5,82",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "356,18",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Proximity sensor M18, PNP NO",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Stk",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "15,90",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "47,70",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Copper cable 2.5 sq mm, FR, 90 m coil",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Ring",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "39,81",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "398,10",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4046",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "LED panel light 36 W",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Stk",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "14,51",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "29,02",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "8d507baaf878462e1e609afec37a0608e2f069b8b89dd3306c1bc600bed75afd",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "Invoice line 4 shows 356.18, but 60 x 5.82 = 349.20. Please review before payment.",
+        "severity": "medium",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "computed.line_total",
+            "value": "349.20"
+          },
+          {
+            "key": "difference",
+            "value": "6.98"
+          },
+          {
+            "key": "invoice.line_no",
+            "value": "4"
+          }
+        ]
+      }
+    },
+    {
+      "key": "a204786b75148243d31d9b689911445f2cb2a2718f66df3a6298d3c45d445f9d",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "Item ELC-4046 is billed on the invoice but is not on the purchase order. Please review before payment.",
+        "severity": "medium",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "invoice.line_no",
+            "value": "7"
+          },
+          {
+            "key": "invoice.quantity",
+            "value": "2"
+          },
+          {
+            "key": "sku",
+            "value": "ELC-4046"
+          }
+        ]
+      }
+    },
+    {
+      "key": "b527d1b78ed18de597e5d2d9e4fb8596441c518d5b0266a04121227a9d4a4bed",
+      "schema_name": "LLMEmailDraft",
+      "node": "communication",
+      "model": "offline-oracle",
+      "response": {
+        "subject": "Invoice MW072901: queries",
+        "body": "Dear Moselwerk Elektrotechnik AG,\n\nRegarding invoice MW072901:\n- The invoice bills 40 of item ELC-4060, but only 31 were received.\n- Invoice line 4 shows 356.18, but 60 x 5.82 = 349.20.\n- Item ELC-4046 is billed on the invoice but is not on the purchase order.\n\nRegards,\nAccounts Payable",
+        "cited_facts": [
+          {
+            "key": "invoice.currency",
+            "value": "EUR"
+          },
+          {
+            "key": "invoice.invoice_date",
+            "value": "2026-03-05"
+          }
+        ]
+      }
+    },
+    {
+      "key": "beb1b989940c085084c938a35bb5557b1a023528c83cec14a2fde1a9e7af0f77",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Moselwerk Elektrotechnik AG",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-89848",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "22/02/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1,340.94",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "254.78",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "1,595.72",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "ELC-4060",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Emergency stop push button 40 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "40",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "8.58",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "343.20",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5009",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Nitrile gloves, size L",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "6.99",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "41.94",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hi-vis vest, class 2",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "40",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "4.02",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "160.80",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety helmet, ratchet, white",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "60",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "5.82",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "349.20",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Proximity sensor M18, PNP NO",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "15.90",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "47.70",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Copper cable 2.5 sq mm, FR, 90 m coil",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "coil",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "39.81",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "398.10",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "cbc11b041f398f73d92f28ad3e42540b8a44c60a59e0bd1b54851c80c93c89e1",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "The invoice bills 40 of item ELC-4060, but only 31 were received. Please review before payment.",
+        "severity": "medium",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "excess_over_received",
+            "value": "9"
+          },
+          {
+            "key": "grn.quantity_received",
+            "value": "31"
+          },
+          {
+            "key": "invoice.line_no",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "key": "f0df0cd56eb840a065b8efbb818de45a99e296a19c492633fc18b6fe7083678e",
+      "schema_name": "LLMGoodsReceipt",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "goods_receipt",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Moselwerk Elektrotechnik AG",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-89848",
+          "confidence": "high"
+        },
+        "grn_number": {
+          "value": "GRN-541104",
+          "confidence": "high"
+        },
+        "received_date": {
+          "value": "2026-03-04",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "ELC-4060",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Emergency stop push button 40 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "31",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5009",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Nitrile gloves, size L",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hi-vis vest, class 2",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "40",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "SAF-5001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Safety helmet, ratchet, white",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "60",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Proximity sensor M18, PNP NO",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Copper cable 2.5 sq mm, FR, 90 m coil",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "coil",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4046",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "LED panel light 36 W",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

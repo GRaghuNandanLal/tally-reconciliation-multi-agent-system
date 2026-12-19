@@ -1,0 +1,303 @@
+{
+  "sample_id": "03_short_shipment",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "4bae213d65e311aa9e8b69c4856be34c790d95cafec39a761e41db57084a3fbb",
+      "schema_name": "LLMEmailDraft",
+      "node": "communication",
+      "model": "offline-oracle",
+      "response": {
+        "subject": "Invoice RE-2026-11503: queries",
+        "body": "Dear Elbtal Präzisionsteile GmbH,\n\nRegarding invoice RE-2026-11503:\n- The invoice bills 10 of item FST-1010, but only 7 were received.\n\nRegards,\nAccounts Payable",
+        "cited_facts": [
+          {
+            "key": "invoice.currency",
+            "value": "EUR"
+          },
+          {
+            "key": "invoice.invoice_date",
+            "value": "2026-11-17"
+          }
+        ]
+      }
+    },
+    {
+      "key": "bb10390e052d8a98f870658385a5a15fbe88243d1a714e1b5b8b5ce1db6bffb3",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Elbtal Präzisionsteile GmbH",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-22799",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "28/10/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "2,359.40",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "448.29",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "2,807.69",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "TLS-2014",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Torque wrench 1/2 in, 40-200 Nm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "91.38",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "2,284.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1010",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Socket cap screw M6 x 25 mm, stainless A2",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "7.49",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "74.90",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "c42c265849716239e97a1a7cb6aa73654846c0e9cd2a96692e4a9f0d1e560360",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "The invoice bills 10 of item FST-1010, but only 7 were received. Please review before payment.",
+        "severity": "medium",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "excess_over_received",
+            "value": "3"
+          },
+          {
+            "key": "grn.quantity_received",
+            "value": "7"
+          },
+          {
+            "key": "invoice.line_no",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "key": "c66d41385a14ee7979b340b63b282458dcc156cb273e58f158313048fea51716",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Elbtal Präzisionsteile GmbH",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-22799",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "RE-2026-11503",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "17.11.2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "2.359,40",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "448,29",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "2.807,69",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "TLS-2014",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Torque wrench 1/2 in, 40-200 Nm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Stk",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "91,38",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "2.284,50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1010",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Socket cap screw M6 x 25 mm, stainless A2",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "Karton",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "7,49",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "74,90",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "f02ae7caa2b026d5a640508fa02e4ac5b075e677464a4cfff433a5b6864d7524",
+      "schema_name": "LLMGoodsReceipt",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "goods_receipt",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Elbtal Präzisionsteile GmbH",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-22799",
+          "confidence": "high"
+        },
+        "grn_number": {
+          "value": "GRN-675235",
+          "confidence": "high"
+        },
+        "received_date": {
+          "value": "2026-11-14",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "TLS-2014",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Torque wrench 1/2 in, 40-200 Nm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1010",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Socket cap screw M6 x 25 mm, stainless A2",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "7",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

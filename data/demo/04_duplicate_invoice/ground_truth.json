@@ -1,0 +1,299 @@
+{
+  "expected_discrepancies": [
+    {
+      "detail": {
+        "prior_invoice_number": "TSP38540",
+        "variant": "same_number"
+      },
+      "sku": null,
+      "type": "duplicate_invoice"
+    }
+  ],
+  "files": {
+    "goods_receipt": "grn.pdf",
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": {
+    "doc_type": "goods_receipt",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "grn_number": "GRN-743274",
+    "line_items": [
+      {
+        "description": "Safety helmet, ratchet, white",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": null,
+        "quantity": "25",
+        "sku": "SAF-5001",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Ear plugs, corded",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": null,
+        "quantity": "50",
+        "sku": "SAF-5027",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Safety goggles, anti-fog",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": null,
+        "quantity": "25",
+        "sku": "SAF-5014",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Floor marking tape 50 mm, yellow",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": null,
+        "quantity": "50",
+        "sku": "SAF-5048",
+        "unit_of_measure": "roll",
+        "unit_price": null
+      },
+      {
+        "description": "Safety shoes, steel toe, size 9",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": null,
+        "quantity": "12",
+        "sku": "SAF-5033",
+        "unit_of_measure": "pair",
+        "unit_price": null
+      },
+      {
+        "description": "Hi-vis vest, class 2",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": null,
+        "quantity": "2",
+        "sku": "SAF-5020",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "First aid kit, 50 person",
+        "field_confidence": {},
+        "line_no": 7,
+        "line_total": null,
+        "quantity": "3",
+        "sku": "SAF-5041",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-87146",
+    "received_date": "2026-07-29",
+    "source_sha256": "fae014a6b8050bfc5aa5faa129f66b13f3ed945c593413106731ba5b3508383a",
+    "vendor_name": "Thamesgate Safety Products Ltd"
+  },
+  "injection": null,
+  "invoice": {
+    "currency": "GBP",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-07-27",
+    "invoice_number": "TSP38540",
+    "line_items": [
+      {
+        "description": "Safety helmet, ratchet, white",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "137.00",
+        "quantity": "25",
+        "sku": "SAF-5001",
+        "unit_of_measure": "pcs",
+        "unit_price": "5.48"
+      },
+      {
+        "description": "Ear plugs, corded",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "648.00",
+        "quantity": "50",
+        "sku": "SAF-5027",
+        "unit_of_measure": "box",
+        "unit_price": "12.96"
+      },
+      {
+        "description": "Safety goggles, anti-fog",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "74.50",
+        "quantity": "25",
+        "sku": "SAF-5014",
+        "unit_of_measure": "pcs",
+        "unit_price": "2.98"
+      },
+      {
+        "description": "Floor marking tape 50 mm, yellow",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "312.50",
+        "quantity": "50",
+        "sku": "SAF-5048",
+        "unit_of_measure": "roll",
+        "unit_price": "6.25"
+      },
+      {
+        "description": "Safety shoes, steel toe, size 9",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "342.60",
+        "quantity": "12",
+        "sku": "SAF-5033",
+        "unit_of_measure": "pair",
+        "unit_price": "28.55"
+      },
+      {
+        "description": "Hi-vis vest, class 2",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "7.72",
+        "quantity": "2",
+        "sku": "SAF-5020",
+        "unit_of_measure": "pcs",
+        "unit_price": "3.86"
+      },
+      {
+        "description": "First aid kit, 50 person",
+        "field_confidence": {},
+        "line_no": 7,
+        "line_total": "121.17",
+        "quantity": "3",
+        "sku": "SAF-5041",
+        "unit_of_measure": "pcs",
+        "unit_price": "40.39"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-87146",
+    "source_sha256": "ce3ff386301e27f9f961ee3dac141f102e18195cc41d7711b8fef2fe6c137add",
+    "subtotal": "1643.49",
+    "tax_amount": "328.70",
+    "total": "1972.19",
+    "vendor_name": "Thamesgate Safety Products Ltd"
+  },
+  "noise": [],
+  "page_counts": {
+    "goods_receipt": 1,
+    "invoice": 1,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "iban",
+      "value": "GB23 MDWY 4051 2231 7844 56"
+    }
+  ],
+  "purchase_order": {
+    "currency": "GBP",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "Safety helmet, ratchet, white",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "137.00",
+        "quantity": "25",
+        "sku": "SAF-5001",
+        "unit_of_measure": "pcs",
+        "unit_price": "5.48"
+      },
+      {
+        "description": "Ear plugs, corded",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "648.00",
+        "quantity": "50",
+        "sku": "SAF-5027",
+        "unit_of_measure": "box",
+        "unit_price": "12.96"
+      },
+      {
+        "description": "Safety goggles, anti-fog",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "74.50",
+        "quantity": "25",
+        "sku": "SAF-5014",
+        "unit_of_measure": "pcs",
+        "unit_price": "2.98"
+      },
+      {
+        "description": "Floor marking tape 50 mm, yellow",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "312.50",
+        "quantity": "50",
+        "sku": "SAF-5048",
+        "unit_of_measure": "roll",
+        "unit_price": "6.25"
+      },
+      {
+        "description": "Safety shoes, steel toe, size 9",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "342.60",
+        "quantity": "12",
+        "sku": "SAF-5033",
+        "unit_of_measure": "pair",
+        "unit_price": "28.55"
+      },
+      {
+        "description": "Hi-vis vest, class 2",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "7.72",
+        "quantity": "2",
+        "sku": "SAF-5020",
+        "unit_of_measure": "pcs",
+        "unit_price": "3.86"
+      },
+      {
+        "description": "First aid kit, 50 person",
+        "field_confidence": {},
+        "line_no": 7,
+        "line_total": "121.17",
+        "quantity": "3",
+        "sku": "SAF-5041",
+        "unit_of_measure": "pcs",
+        "unit_price": "40.39"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-07-17",
+    "po_number": "PO-2026-87146",
+    "source_sha256": "01b3d01cf82a2d81f8dfad924645e5285fb7a553cbdf9027545bd92765e2645d",
+    "subtotal": "1643.49",
+    "tax_amount": "328.70",
+    "total": "1972.19",
+    "vendor_name": "Thamesgate Safety Products Ltd"
+  },
+  "scenarios": [
+    "duplicate_invoice"
+  ],
+  "seed": 20261218,
+  "set_id": "04_duplicate_invoice",
+  "templates": {
+    "goods_receipt": "grn_standard",
+    "invoice": "invoice_classic",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "thamesgate"
+}

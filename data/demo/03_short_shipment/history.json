@@ -1,0 +1,25 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "USD",
+      "invoice_date": "2025-10-13",
+      "invoice_number": "CRT097409",
+      "total": "36233.84",
+      "vendor_key": "cobalt ridge tooling"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2026-05-14",
+      "invoice_number": "CRT027676",
+      "total": "48922.66",
+      "vendor_key": "cobalt ridge tooling"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2026-08-22",
+      "invoice_number": "SPS-27701",
+      "total": "9783.27",
+      "vendor_key": "sahyadri packaging solutions"
+    }
+  ]
+}

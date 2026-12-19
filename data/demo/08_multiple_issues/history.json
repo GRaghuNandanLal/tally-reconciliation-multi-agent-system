@@ -1,0 +1,39 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "INR",
+      "invoice_date": "2025-11-14",
+      "invoice_number": "SPS-65285",
+      "total": "24043.84",
+      "vendor_key": "sahyadri packaging solutions"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2025-12-28",
+      "invoice_number": "KIS/2026/7847",
+      "total": "14869.90",
+      "vendor_key": "kaveri industrial supplies"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2025-03-20",
+      "invoice_number": "SPS-45683",
+      "total": "1491.95",
+      "vendor_key": "sahyadri packaging solutions"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2025-11-17",
+      "invoice_number": "BL-2026-08762",
+      "total": "38834.67",
+      "vendor_key": "brightline packaging"
+    },
+    {
+      "currency": "EUR",
+      "invoice_date": "2025-08-13",
+      "invoice_number": "RE-2026-27021",
+      "total": "11914.91",
+      "vendor_key": "elbtal prazisionsteile"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+# Render Blueprint: one Docker web service and one PostgreSQL database.
+# Spec: https://render.com/docs/blueprint-spec
+#
+# Deploys are triggered by CI (.github/workflows/ci.yml) through the service's deploy
+# hook, only after lint, type check, tests, the eval smoke test and the container test
+# pass on main; Render's own auto-deploy is off so nothing ships around those checks.
+#
+# Plans: `free` for both, so the demo costs nothing. Trade-offs, from Render's docs:
+#   * a free web service spins down after 15 idle minutes (first request then takes about
+#     a minute) and has no pre-deploy step, so the container runs migrations on start;
+#   * a free database expires 30 days after creation unless upgraded.
+# For a paid web plan, add `preDeployCommand: entrypoint migrate` and set
+# MIGRATE_ON_START=false.
+
+services:
+  - type: web
+    name: tally-recon
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /readyz          # database reachable and schema at head
+    autoDeployTrigger: "off"          # CI deploys via the deploy hook
+    maxShutdownDelaySeconds: 30       # > SHUTDOWN_GRACE_S, so runs record "interrupted"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DEMO_MODE
+        value: "true"
+      # PUBLIC_BASE_URL is left unset: the app uses RENDER_EXTERNAL_URL. Set it only for
+      # a custom domain.
+      - key: TRUSTED_PROXY_IPS
+        value: "*"                    # behind Render's proxy: trust its X-Forwarded-For
+      - key: SHUTDOWN_GRACE_S
+        value: "20"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tally-recon-db
+          property: connectionString  # internal URL; rewritten to postgresql+psycopg
+      - key: DB_CONNECT_RETRIES
+        value: "8"                    # a waking free database can take a while
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_API_KEY
+        sync: false                   # entered in the Render Dashboard, never in git
+      - key: OPENAI_MODEL
+        sync: false
+      - key: LLM_INPUT_PRICE_PER_MTOK_USD
+        sync: false                   # copy from the provider's current price page
+      - key: LLM_OUTPUT_PRICE_PER_MTOK_USD
+        sync: false
+      - key: DAILY_SPEND_CAP_USD
+        value: "2.00"                 # hard stop for the public demo
+      - key: RUN_TOKEN_BUDGET
+        value: "60000"
+      - key: RATE_LIMIT_RUNS_PER_MINUTE
+        value: "5"
+
+databases:
+  - name: tally-recon-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
+    databaseName: tally_recon
+    user: tally_recon
+    ipAllowList: []                   # private network only: no public connections

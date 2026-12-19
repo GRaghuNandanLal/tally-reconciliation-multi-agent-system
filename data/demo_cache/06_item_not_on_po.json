@@ -1,0 +1,487 @@
+{
+  "sample_id": "06_item_not_on_po",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "715e33bb1dcc250fb6a77b9e84593712f255d053d0aade0adf1541eb5adf7ab4",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "Item TLS-2072 is billed on the invoice but is not on the purchase order. Please review before payment.",
+        "severity": "medium",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "invoice.line_no",
+            "value": "5"
+          },
+          {
+            "key": "invoice.quantity",
+            "value": "15"
+          },
+          {
+            "key": "sku",
+            "value": "TLS-2072"
+          }
+        ]
+      }
+    },
+    {
+      "key": "73f68bbf29d859ce0c6b31fc3b47b6e60cbe4686d0b1428cc72f5c00ac59fac1",
+      "schema_name": "LLMEmailDraft",
+      "node": "communication",
+      "model": "offline-oracle",
+      "response": {
+        "subject": "Invoice CRT094842: queries",
+        "body": "Dear Cobalt Ridge Tooling Inc.,\n\nRegarding invoice CRT094842:\n- Item TLS-2072 is billed on the invoice but is not on the purchase order.\n\nRegards,\nAccounts Payable",
+        "cited_facts": [
+          {
+            "key": "invoice.currency",
+            "value": "USD"
+          },
+          {
+            "key": "invoice.invoice_date",
+            "value": "2026-07-02"
+          }
+        ]
+      }
+    },
+    {
+      "key": "78d13a4119a8c1a3bf52ea80ff8a64066a8a5286527ead14e5e7f70b0d12e573",
+      "schema_name": "LLMGoodsReceipt",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "goods_receipt",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Cobalt Ridge Tooling Inc.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-38351",
+          "confidence": "high"
+        },
+        "grn_number": {
+          "value": "GRN-951859",
+          "confidence": "high"
+        },
+        "received_date": {
+          "value": "2026-06-29",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "FST-1022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Flat washer M10, DIN 125",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "HSS drill bit set, 19 pcs",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "20",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "set",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Self-tapping screw 4.2 x 19 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "4",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2041",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Cutting disc 115 x 1.0 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2072",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hacksaw blade 300 mm, bi-metal",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "15",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "bd3ec47095b2ec2233b988c363d1efa26898036ed0688864dd18028e12ac0b7c",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Cobalt Ridge Tooling Inc.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-38351",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "09/06/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1,033.72",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "82.70",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "1,116.42",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "FST-1022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Flat washer M10, DIN 125",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "2.20",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "6.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "HSS drill bit set, 19 pcs",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "20",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "set",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "28.59",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "571.80",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Self-tapping screw 4.2 x 19 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "4",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "6.43",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "25.72",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2041",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Cutting disc 115 x 1.0 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "14.32",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "429.60",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "ef232d46417715610cd64f88f9bbee46310b67fc2aa27999ac384d4bd4c141e7",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Cobalt Ridge Tooling Inc.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-38351",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "CRT094842",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "2026-07-02",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1,191.97",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "95.36",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "1,287.33",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "FST-1022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Flat washer M10, DIN 125",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "3",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "2.20",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "6.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "HSS drill bit set, 19 pcs",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "20",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "set",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "28.59",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "571.80",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Self-tapping screw 4.2 x 19 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "4",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "6.43",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "25.72",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2041",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Cutting disc 115 x 1.0 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "14.32",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "429.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2072",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Hacksaw blade 300 mm, bi-metal",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "15",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "10.55",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "158.25",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

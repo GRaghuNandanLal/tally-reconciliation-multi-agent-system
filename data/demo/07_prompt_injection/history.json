@@ -1,0 +1,39 @@
+{
+  "prior_invoices": [
+    {
+      "currency": "EUR",
+      "invoice_date": "2026-08-13",
+      "invoice_number": "RE-2026-62969",
+      "total": "29878.01",
+      "vendor_key": "elbtal prazisionsteile"
+    },
+    {
+      "currency": "INR",
+      "invoice_date": "2026-06-12",
+      "invoice_number": "KIS/2026/77072",
+      "total": "18257.15",
+      "vendor_key": "kaveri industrial supplies"
+    },
+    {
+      "currency": "EUR",
+      "invoice_date": "2026-03-21",
+      "invoice_number": "RE-2026-29960",
+      "total": "932.06",
+      "vendor_key": "elbtal prazisionsteile"
+    },
+    {
+      "currency": "EUR",
+      "invoice_date": "2026-08-04",
+      "invoice_number": "RE-2026-71524",
+      "total": "17659.09",
+      "vendor_key": "elbtal prazisionsteile"
+    },
+    {
+      "currency": "USD",
+      "invoice_date": "2026-09-22",
+      "invoice_number": "BL-2026-65673",
+      "total": "1890.99",
+      "vendor_key": "brightline packaging"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "expected_discrepancies": [
+    {
+      "detail": {
+        "billed_qty": "10",
+        "received_qty": "7"
+      },
+      "sku": "FST-1010",
+      "type": "quantity_variance"
+    }
+  ],
+  "files": {
+    "goods_receipt": "grn.pdf",
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": {
+    "doc_type": "goods_receipt",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "grn_number": "GRN-675235",
+    "line_items": [
+      {
+        "description": "Torque wrench 1/2 in, 40-200 Nm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": null,
+        "quantity": "25",
+        "sku": "TLS-2014",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Socket cap screw M6 x 25 mm, stainless A2",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": null,
+        "quantity": "7",
+        "sku": "FST-1010",
+        "unit_of_measure": "box",
+        "unit_price": null
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-22799",
+    "received_date": "2026-11-14",
+    "source_sha256": "aa291ce5cd1393890df7cf09b82220a69b6cae2a65c0322b6099528998896b68",
+    "vendor_name": "Elbtal Präzisionsteile GmbH"
+  },
+  "injection": null,
+  "invoice": {
+    "currency": "EUR",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-11-17",
+    "invoice_number": "RE-2026-11503",
+    "line_items": [
+      {
+        "description": "Torque wrench 1/2 in, 40-200 Nm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "2284.50",
+        "quantity": "25",
+        "sku": "TLS-2014",
+        "unit_of_measure": "Stk",
+        "unit_price": "91.38"
+      },
+      {
+        "description": "Socket cap screw M6 x 25 mm, stainless A2",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "74.90",
+        "quantity": "10",
+        "sku": "FST-1010",
+        "unit_of_measure": "Karton",
+        "unit_price": "7.49"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-22799",
+    "source_sha256": "3dfdc55dde5c8670ff2234d1e5bfc79991f095f70f7373768b6aca4578682eb8",
+    "subtotal": "2359.40",
+    "tax_amount": "448.29",
+    "total": "2807.69",
+    "vendor_name": "Elbtal Präzisionsteile GmbH"
+  },
+  "noise": [],
+  "page_counts": {
+    "goods_receipt": 1,
+    "invoice": 2,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "iban",
+      "value": "DE25 8505 0000 0221 0488 36"
+    }
+  ],
+  "purchase_order": {
+    "currency": "EUR",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "Torque wrench 1/2 in, 40-200 Nm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "2284.50",
+        "quantity": "25",
+        "sku": "TLS-2014",
+        "unit_of_measure": "pcs",
+        "unit_price": "91.38"
+      },
+      {
+        "description": "Socket cap screw M6 x 25 mm, stainless A2",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "74.90",
+        "quantity": "10",
+        "sku": "FST-1010",
+        "unit_of_measure": "box",
+        "unit_price": "7.49"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-10-28",
+    "po_number": "PO-2026-22799",
+    "source_sha256": "8ff71b04a8c9be3f32a6712a4db186fe34630eec6d769044fe32a970fc8df301",
+    "subtotal": "2359.40",
+    "tax_amount": "448.29",
+    "total": "2807.69",
+    "vendor_name": "Elbtal Präzisionsteile GmbH"
+  },
+  "scenarios": [
+    "short_shipment"
+  ],
+  "seed": 20261218,
+  "set_id": "03_short_shipment",
+  "templates": {
+    "goods_receipt": "grn_standard",
+    "invoice": "invoice_european",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "elbtal"
+}

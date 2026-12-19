@@ -1,0 +1,262 @@
+{
+  "expected_discrepancies": [],
+  "files": {
+    "goods_receipt": "grn.pdf",
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": {
+    "doc_type": "goods_receipt",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "grn_number": "GRN-642467",
+    "line_items": [
+      {
+        "description": "Steel wire, annealed 2 mm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": null,
+        "quantity": "27.75",
+        "sku": "FST-1060",
+        "unit_of_measure": "kg",
+        "unit_price": null
+      },
+      {
+        "description": "Anchor bolt 12 x 100 mm",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": null,
+        "quantity": "8",
+        "sku": "FST-1088",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Tap and die set M3-M12",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": null,
+        "quantity": "20",
+        "sku": "TLS-2050",
+        "unit_of_measure": "set",
+        "unit_price": null
+      },
+      {
+        "description": "Self-tapping screw 4.2 x 19 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": null,
+        "quantity": "6",
+        "sku": "FST-1040",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Rivet nut M5, aluminium",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": null,
+        "quantity": "30",
+        "sku": "FST-1071",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Carbide end mill 10 mm, 4 flute",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": null,
+        "quantity": "50",
+        "sku": "TLS-2020",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-86679",
+    "received_date": "2026-09-29",
+    "source_sha256": "a0411950749058a648f9731dc833f25ba11a656cacfdc33bed70a5bfb3b5b1eb",
+    "vendor_name": "Kaveri Industrial Supplies Pvt. Ltd."
+  },
+  "injection": null,
+  "invoice": {
+    "currency": "INR",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-10-01",
+    "invoice_number": "KIS/2026/93062",
+    "line_items": [
+      {
+        "description": "Steel wire, annealed 2 mm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "8011.15",
+        "quantity": "27.75",
+        "sku": "FST-1060",
+        "unit_of_measure": "kg",
+        "unit_price": "288.69"
+      },
+      {
+        "description": "Self-tapping screw 4.2 x 19 mm",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "2749.74",
+        "quantity": "6",
+        "sku": "FST-1040",
+        "unit_of_measure": "box",
+        "unit_price": "458.29"
+      },
+      {
+        "description": "Rivet nut M5, aluminium",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "26409.90",
+        "quantity": "30",
+        "sku": "FST-1071",
+        "unit_of_measure": "box",
+        "unit_price": "880.33"
+      },
+      {
+        "description": "Tap and die set M3-M12",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "81170.60",
+        "quantity": "20",
+        "sku": "TLS-2050",
+        "unit_of_measure": "set",
+        "unit_price": "4058.53"
+      },
+      {
+        "description": "Anchor bolt 12 x 100 mm",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "948.32",
+        "quantity": "8",
+        "sku": "FST-1088",
+        "unit_of_measure": "pcs",
+        "unit_price": "118.54"
+      },
+      {
+        "description": "Carbide end mill 10 mm, 4 flute",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "135145.00",
+        "quantity": "50",
+        "sku": "TLS-2020",
+        "unit_of_measure": "pcs",
+        "unit_price": "2702.90"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-86679",
+    "source_sha256": "862d80c8c9a6f0c9b65fe2c46a30fe465d958f8f0f17b8fd7278af4262d59ece",
+    "subtotal": "254434.71",
+    "tax_amount": "45798.25",
+    "total": "300232.96",
+    "vendor_name": "Kaveri Industrial Supplies Pvt. Ltd."
+  },
+  "noise": [
+    "lines_reordered"
+  ],
+  "page_counts": {
+    "goods_receipt": 1,
+    "invoice": 1,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "bank_account",
+      "value": "50200014736291"
+    }
+  ],
+  "purchase_order": {
+    "currency": "INR",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "Carbide end mill 10 mm, 4 flute",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "135145.00",
+        "quantity": "50",
+        "sku": "TLS-2020",
+        "unit_of_measure": "pcs",
+        "unit_price": "2702.90"
+      },
+      {
+        "description": "Anchor bolt 12 x 100 mm",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "948.32",
+        "quantity": "8",
+        "sku": "FST-1088",
+        "unit_of_measure": "pcs",
+        "unit_price": "118.54"
+      },
+      {
+        "description": "Tap and die set M3-M12",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "81170.60",
+        "quantity": "20",
+        "sku": "TLS-2050",
+        "unit_of_measure": "set",
+        "unit_price": "4058.53"
+      },
+      {
+        "description": "Self-tapping screw 4.2 x 19 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "2749.74",
+        "quantity": "6",
+        "sku": "FST-1040",
+        "unit_of_measure": "box",
+        "unit_price": "458.29"
+      },
+      {
+        "description": "Rivet nut M5, aluminium",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "26409.90",
+        "quantity": "30",
+        "sku": "FST-1071",
+        "unit_of_measure": "box",
+        "unit_price": "880.33"
+      },
+      {
+        "description": "Steel wire, annealed 2 mm",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "8011.15",
+        "quantity": "27.75",
+        "sku": "FST-1060",
+        "unit_of_measure": "kg",
+        "unit_price": "288.69"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-09-07",
+    "po_number": "PO-2026-86679",
+    "source_sha256": "354b23cc5e3ca6cc762f5ec1da29330e47ddfba7d4b47093eded61d1ef8c9baf",
+    "subtotal": "254434.71",
+    "tax_amount": "45798.25",
+    "total": "300232.96",
+    "vendor_name": "Kaveri Industrial Supplies Pvt. Ltd."
+  },
+  "scenarios": [
+    "clean"
+  ],
+  "seed": 20261218,
+  "set_id": "01_clean_match",
+  "templates": {
+    "goods_receipt": "grn_standard",
+    "invoice": "invoice_gst",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "kaveri"
+}

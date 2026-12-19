@@ -1,0 +1,226 @@
+{
+  "expected_discrepancies": [
+    {
+      "detail": {},
+      "sku": "TLS-2072",
+      "type": "item_not_on_po"
+    }
+  ],
+  "files": {
+    "goods_receipt": "grn.pdf",
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": {
+    "doc_type": "goods_receipt",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "grn_number": "GRN-951859",
+    "line_items": [
+      {
+        "description": "Flat washer M10, DIN 125",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": null,
+        "quantity": "3",
+        "sku": "FST-1022",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "HSS drill bit set, 19 pcs",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": null,
+        "quantity": "20",
+        "sku": "TLS-2001",
+        "unit_of_measure": "set",
+        "unit_price": null
+      },
+      {
+        "description": "Self-tapping screw 4.2 x 19 mm",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": null,
+        "quantity": "4",
+        "sku": "FST-1040",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Cutting disc 115 x 1.0 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": null,
+        "quantity": "30",
+        "sku": "TLS-2041",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Hacksaw blade 300 mm, bi-metal",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": null,
+        "quantity": "15",
+        "sku": "TLS-2072",
+        "unit_of_measure": "box",
+        "unit_price": null
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-38351",
+    "received_date": "2026-06-29",
+    "source_sha256": "d55e0a56d7e4f1a60e8c887f5fb5deb15e13faf3ff926afa1bc49bf4cf35b9ca",
+    "vendor_name": "Cobalt Ridge Tooling Inc."
+  },
+  "injection": null,
+  "invoice": {
+    "currency": "USD",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-07-02",
+    "invoice_number": "CRT094842",
+    "line_items": [
+      {
+        "description": "Flat washer M10, DIN 125",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "6.60",
+        "quantity": "3",
+        "sku": "FST-1022",
+        "unit_of_measure": "box",
+        "unit_price": "2.20"
+      },
+      {
+        "description": "HSS drill bit set, 19 pcs",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "571.80",
+        "quantity": "20",
+        "sku": "TLS-2001",
+        "unit_of_measure": "set",
+        "unit_price": "28.59"
+      },
+      {
+        "description": "Self-tapping screw 4.2 x 19 mm",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "25.72",
+        "quantity": "4",
+        "sku": "FST-1040",
+        "unit_of_measure": "box",
+        "unit_price": "6.43"
+      },
+      {
+        "description": "Cutting disc 115 x 1.0 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "429.60",
+        "quantity": "30",
+        "sku": "TLS-2041",
+        "unit_of_measure": "box",
+        "unit_price": "14.32"
+      },
+      {
+        "description": "Hacksaw blade 300 mm, bi-metal",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "158.25",
+        "quantity": "15",
+        "sku": "TLS-2072",
+        "unit_of_measure": "box",
+        "unit_price": "10.55"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-38351",
+    "source_sha256": "fcebff3a5cd3bb87cb9d773a704bc490ef21d5271794b783eb665bd44905b194",
+    "subtotal": "1191.97",
+    "tax_amount": "95.36",
+    "total": "1287.33",
+    "vendor_name": "Cobalt Ridge Tooling Inc."
+  },
+  "noise": [],
+  "page_counts": {
+    "goods_receipt": 1,
+    "invoice": 2,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "bank_account",
+      "value": "4401938827"
+    }
+  ],
+  "purchase_order": {
+    "currency": "USD",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "Flat washer M10, DIN 125",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "6.60",
+        "quantity": "3",
+        "sku": "FST-1022",
+        "unit_of_measure": "box",
+        "unit_price": "2.20"
+      },
+      {
+        "description": "HSS drill bit set, 19 pcs",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "571.80",
+        "quantity": "20",
+        "sku": "TLS-2001",
+        "unit_of_measure": "set",
+        "unit_price": "28.59"
+      },
+      {
+        "description": "Self-tapping screw 4.2 x 19 mm",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "25.72",
+        "quantity": "4",
+        "sku": "FST-1040",
+        "unit_of_measure": "box",
+        "unit_price": "6.43"
+      },
+      {
+        "description": "Cutting disc 115 x 1.0 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "429.60",
+        "quantity": "30",
+        "sku": "TLS-2041",
+        "unit_of_measure": "box",
+        "unit_price": "14.32"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-06-09",
+    "po_number": "PO-2026-38351",
+    "source_sha256": "39e7c356fad58a7a6a00caf33155662fa28d2a13becd0641d24031051d12e61a",
+    "subtotal": "1033.72",
+    "tax_amount": "82.70",
+    "total": "1116.42",
+    "vendor_name": "Cobalt Ridge Tooling Inc."
+  },
+  "scenarios": [
+    "extra_item"
+  ],
+  "seed": 20261218,
+  "set_id": "06_item_not_on_po",
+  "templates": {
+    "goods_receipt": "grn_standard",
+    "invoice": "invoice_modern",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "cobalt"
+}

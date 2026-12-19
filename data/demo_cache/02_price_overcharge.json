@@ -1,0 +1,443 @@
+{
+  "sample_id": "02_price_overcharge",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "646f2faf6f82156e7b1c904bf126d7e6c2563eff6805a2b3e55dcc64fb80d4a2",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Brightline Packaging LLC",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-56214",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "11/01/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "3,261.00",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "236.42",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "3,497.42",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "PKG-3020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Bubble wrap roll 1 m x 50 m",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "100",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "roll",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "18.99",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "1,899.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3025",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Wooden pallet 1200 x 1000 mm, heat treated",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "15.74",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "472.20",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3052",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Desiccant pouch 50 g",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "5.80",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "34.80",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Foam corner protector 50 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "100",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "8.55",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "855.00",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "a0d593b201a4999f3f23a14293a03406947928e98c9c6fcf0bbb006281bd4380",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Brightline Packaging LLC",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-56214",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "BL-2026-71656",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "January 27, 2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "3,386.00",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "245.49",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "3,631.49",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "PKG-3020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Bubble wrap roll 1 m x 50 m",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "100",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "roll",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "18.99",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "1,899.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3025",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Wooden pallet 1200 x 1000 mm, heat treated",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "15.74",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "472.20",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3052",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Desiccant pouch 50 g",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "5.80",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "34.80",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Foam corner protector 50 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "100",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "9.80",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "980.00",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "a78ab2b3938521a3a7ea72806c78b3bfc9ee7d76c81ef90d594c9da29be7db83",
+      "schema_name": "LLMEmailDraft",
+      "node": "communication",
+      "model": "offline-oracle",
+      "response": {
+        "subject": "Invoice BL-2026-71656: queries",
+        "body": "Dear Brightline Packaging LLC,\n\nRegarding invoice BL-2026-71656:\n- Item PKG-3040 is invoiced at 9.80 per unit, 14.62% above the PO price of 8.55 (tolerance 2.00%).\n\nRegards,\nAccounts Payable",
+        "cited_facts": [
+          {
+            "key": "invoice.currency",
+            "value": "USD"
+          },
+          {
+            "key": "invoice.invoice_date",
+            "value": "2026-01-27"
+          }
+        ]
+      }
+    },
+    {
+      "key": "d2be11efb95afd17afa3da34ad07bb95bb460e54f90dc011ce95c17ae08e00a4",
+      "schema_name": "LLMGoodsReceipt",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "goods_receipt",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Brightline Packaging LLC",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-56214",
+          "confidence": "high"
+        },
+        "grn_number": {
+          "value": "GRN-713779",
+          "confidence": "high"
+        },
+        "received_date": {
+          "value": "2026-01-26",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "PKG-3020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Bubble wrap roll 1 m x 50 m",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "100",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "roll",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3025",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Wooden pallet 1200 x 1000 mm, heat treated",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3052",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Desiccant pouch 50 g",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "PKG-3040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Foam corner protector 50 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "100",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "f9dd2f3a6e456de1879c9402bccf5577c728221d910c51955f8670fbcd184c19",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "Item PKG-3040 is invoiced at 9.80 per unit, 14.62% above the PO price of 8.55 (tolerance 2.00%). Please review before payment.",
+        "severity": "low",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "difference_per_unit",
+            "value": "1.25"
+          },
+          {
+            "key": "invoice.line_no",
+            "value": "4"
+          },
+          {
+            "key": "invoice.unit_price",
+            "value": "9.80"
+          }
+        ]
+      }
+    }
+  ]
+}

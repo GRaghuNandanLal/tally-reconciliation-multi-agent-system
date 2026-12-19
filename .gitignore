@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets and local state — never commit
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+var/
+
+# Generated evaluation inputs (regenerated from the seed); demo sets and eval results ARE committed
+data/eval/
+
+# OS / editor / local tooling
+.claude/
+.DS_Store
+.idea/
+.vscode/

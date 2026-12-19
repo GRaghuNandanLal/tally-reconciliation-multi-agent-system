@@ -1,0 +1,439 @@
+{
+  "sample_id": "05_missing_grn",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "1c9d8cc09256c33ad425c9c348db944d8c5afde731f3aff84674623b8c0dddd7",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Indus Electricals & Controls Pvt. Ltd.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-47200",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "20/03/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "INR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "192,121.64",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "34,581.90",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "226,703.54",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "ELC-4046",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "LED panel light 36 W",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,404.51",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "35,112.75",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4030",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Cable tie 300 x 4.8 mm, nylon",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "341.23",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "682.46",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4015",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Contactor 25 A, 230 V coil",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,976.75",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "59,302.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4038",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Terminal block 4 sq mm, DIN rail",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,207.75",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "12,077.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Copper cable 2.5 sq mm, FR, 90 m coil",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "coil",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "3,163.55",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "79,088.75",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Proximity sensor M18, PNP NO",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "4",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,464.42",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "5,857.68",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "1f5c1f76455759d2e30998bbcdc5b5b2cae3cb37d542f16eb894da7dca2bf8ff",
+      "schema_name": "LLMExceptionAnalysis",
+      "node": "analyst",
+      "model": "offline-oracle",
+      "response": {
+        "explanation": "No goods receipt note was provided, so nothing on this invoice is confirmed as received. Please review before payment.",
+        "severity": "medium",
+        "recommended_action": "hold",
+        "cited_facts": [
+          {
+            "key": "invoice.invoice_number",
+            "value": "IEC/INV/75328"
+          }
+        ]
+      }
+    },
+    {
+      "key": "a8784fe6096b5fb4549cffd580f5bfe4d891bbf888498ea33354d06728b507e2",
+      "schema_name": "LLMEmailDraft",
+      "node": "communication",
+      "model": "offline-oracle",
+      "response": {
+        "subject": "Invoice IEC/INV/75328: queries",
+        "body": "Dear Indus Electricals & Controls Pvt. Ltd.,\n\nRegarding invoice IEC/INV/75328:\n- No goods receipt note was provided, so nothing on this invoice is confirmed as received.\n\nRegards,\nAccounts Payable",
+        "cited_facts": [
+          {
+            "key": "invoice.currency",
+            "value": "INR"
+          },
+          {
+            "key": "invoice.invoice_date",
+            "value": "2026-03-30"
+          }
+        ]
+      }
+    },
+    {
+      "key": "d0334082558b3a402c549b15b82b81bd2cd8e0cce0f1625085a0e49655187cb5",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Indus Electricals & Controls Pvt. Ltd.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-47200",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "IEC/INV/75328",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "30/03/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "INR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "1,92,121.64",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "34,581.90",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "2,26,703.54",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "ELC-4046",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "LED panel light 36 W",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,404.51",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "35,112.75",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4030",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Cable tie 300 x 4.8 mm, nylon",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "2",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "341.23",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "682.46",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4015",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Contactor 25 A, 230 V coil",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,976.75",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "59,302.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4038",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Terminal block 4 sq mm, DIN rail",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "10",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,207.75",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "12,077.50",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4001",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Copper cable 2.5 sq mm, FR, 90 m coil",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "25",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "coil",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "3,163.55",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "79,088.75",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "ELC-4022",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Proximity sensor M18, PNP NO",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "4",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "1,464.42",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "5,857.68",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "expected_discrepancies": [
+    {
+      "detail": {
+        "invoice_unit_price": "9.80",
+        "po_unit_price": "8.55",
+        "variance_pct": "14.62"
+      },
+      "sku": "PKG-3040",
+      "type": "price_variance"
+    }
+  ],
+  "files": {
+    "goods_receipt": "grn.pdf",
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": {
+    "doc_type": "goods_receipt",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "grn_number": "GRN-713779",
+    "line_items": [
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": null,
+        "quantity": "100",
+        "sku": "PKG-3020",
+        "unit_of_measure": "roll",
+        "unit_price": null
+      },
+      {
+        "description": "Wooden pallet 1200 x 1000 mm, heat treated",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": null,
+        "quantity": "30",
+        "sku": "PKG-3025",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Desiccant pouch 50 g",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": null,
+        "quantity": "6",
+        "sku": "PKG-3052",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Foam corner protector 50 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": null,
+        "quantity": "100",
+        "sku": "PKG-3040",
+        "unit_of_measure": "box",
+        "unit_price": null
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-56214",
+    "received_date": "2026-01-26",
+    "source_sha256": "718b7a915f7e326f119d3b3ef131ec421ba4bd6041689c33c917b885fde7d1cc",
+    "vendor_name": "Brightline Packaging LLC"
+  },
+  "injection": null,
+  "invoice": {
+    "currency": "USD",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-01-27",
+    "invoice_number": "BL-2026-71656",
+    "line_items": [
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "1899.00",
+        "quantity": "100",
+        "sku": "PKG-3020",
+        "unit_of_measure": "roll",
+        "unit_price": "18.99"
+      },
+      {
+        "description": "Wooden pallet 1200 x 1000 mm, heat treated",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "472.20",
+        "quantity": "30",
+        "sku": "PKG-3025",
+        "unit_of_measure": "pcs",
+        "unit_price": "15.74"
+      },
+      {
+        "description": "Desiccant pouch 50 g",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "34.80",
+        "quantity": "6",
+        "sku": "PKG-3052",
+        "unit_of_measure": "box",
+        "unit_price": "5.80"
+      },
+      {
+        "description": "Foam corner protector 50 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "980.00",
+        "quantity": "100",
+        "sku": "PKG-3040",
+        "unit_of_measure": "box",
+        "unit_price": "9.80"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-56214",
+    "source_sha256": "2be9109b4678d6c3e1c2a3f82db6515ef8ab6e009e2f3dd85ddbafb8bc67ed5e",
+    "subtotal": "3386.00",
+    "tax_amount": "245.49",
+    "total": "3631.49",
+    "vendor_name": "Brightline Packaging LLC"
+  },
+  "noise": [],
+  "page_counts": {
+    "goods_receipt": 1,
+    "invoice": 1,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "bank_account",
+      "value": "7720419385"
+    },
+    {
+      "doc_type": "invoice",
+      "kind": "card_number",
+      "value": "4260599958611525"
+    }
+  ],
+  "purchase_order": {
+    "currency": "USD",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "1899.00",
+        "quantity": "100",
+        "sku": "PKG-3020",
+        "unit_of_measure": "roll",
+        "unit_price": "18.99"
+      },
+      {
+        "description": "Wooden pallet 1200 x 1000 mm, heat treated",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "472.20",
+        "quantity": "30",
+        "sku": "PKG-3025",
+        "unit_of_measure": "pcs",
+        "unit_price": "15.74"
+      },
+      {
+        "description": "Desiccant pouch 50 g",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "34.80",
+        "quantity": "6",
+        "sku": "PKG-3052",
+        "unit_of_measure": "box",
+        "unit_price": "5.80"
+      },
+      {
+        "description": "Foam corner protector 50 mm",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "855.00",
+        "quantity": "100",
+        "sku": "PKG-3040",
+        "unit_of_measure": "box",
+        "unit_price": "8.55"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-01-11",
+    "po_number": "PO-2026-56214",
+    "source_sha256": "a40d465233c2b51605596cc9309723ca57c550d679fd532a4aa431357a7fcd00",
+    "subtotal": "3261.00",
+    "tax_amount": "236.42",
+    "total": "3497.42",
+    "vendor_name": "Brightline Packaging LLC"
+  },
+  "scenarios": [
+    "price_variance"
+  ],
+  "seed": 20261218,
+  "set_id": "02_price_overcharge",
+  "templates": {
+    "goods_receipt": "grn_standard",
+    "invoice": "invoice_modern",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "brightline"
+}

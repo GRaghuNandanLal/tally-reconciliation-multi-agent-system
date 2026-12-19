@@ -1,0 +1,538 @@
+{
+  "sample_id": "01_clean_match",
+  "recorded_with": "offline-oracle",
+  "entries": [
+    {
+      "key": "76acd588282187575b1ebea076cfa33288bc069e69e39ce198098883f23ae767",
+      "schema_name": "LLMInvoice",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "invoice",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Kaveri Industrial Supplies Pvt. Ltd.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-86679",
+          "confidence": "high"
+        },
+        "invoice_number": {
+          "value": "KIS/2026/93062",
+          "confidence": "high"
+        },
+        "invoice_date": {
+          "value": "01-Oct-2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "INR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "2,54,434.71",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "45,798.25",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "3,00,232.96",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "FST-1060",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Steel wire, annealed 2 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "27.75",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "kg",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "288.69",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "8,011.15",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Self-tapping screw 4.2 x 19 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "458.29",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "2,749.74",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1071",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Rivet nut M5, aluminium",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "880.33",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "26,409.90",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2050",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Tap and die set M3-M12",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "20",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "set",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "4,058.53",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "81,170.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1088",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Anchor bolt 12 x 100 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "8",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "118.54",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "948.32",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Carbide end mill 10 mm, 4 flute",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "2,702.90",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "1,35,145.00",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "81635b3c6ceba992e64ed122dae562a9b15c3c8099ac2f72d0489634f7bb0102",
+      "schema_name": "LLMGoodsReceipt",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "goods_receipt",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Kaveri Industrial Supplies Pvt. Ltd.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-86679",
+          "confidence": "high"
+        },
+        "grn_number": {
+          "value": "GRN-642467",
+          "confidence": "high"
+        },
+        "received_date": {
+          "value": "2026-09-29",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "FST-1060",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Steel wire, annealed 2 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "27.75",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "kg",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1088",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Anchor bolt 12 x 100 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "8",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2050",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Tap and die set M3-M12",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "20",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "set",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Self-tapping screw 4.2 x 19 mm",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1071",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Rivet nut M5, aluminium",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Carbide end mill 10 mm, 4 flute",
+              "confidence": "high"
+            },
+            "quantity_received": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "b78ef9c5facb54b2d9b4c10059132bc7fbfa6895eb5ef887261e363f1e962992",
+      "schema_name": "LLMPurchaseOrder",
+      "node": "extraction",
+      "model": "offline-oracle",
+      "response": {
+        "detected_document_type": "purchase_order",
+        "contains_instructions_to_ai": false,
+        "vendor_name": {
+          "value": "Kaveri Industrial Supplies Pvt. Ltd.",
+          "confidence": "high"
+        },
+        "po_number": {
+          "value": "PO-2026-86679",
+          "confidence": "high"
+        },
+        "po_date": {
+          "value": "07/09/2026",
+          "confidence": "high"
+        },
+        "currency": {
+          "value": "INR",
+          "confidence": "high"
+        },
+        "subtotal": {
+          "value": "254,434.71",
+          "confidence": "high"
+        },
+        "tax_amount": {
+          "value": "45,798.25",
+          "confidence": "high"
+        },
+        "total": {
+          "value": "300,232.96",
+          "confidence": "high"
+        },
+        "line_items": [
+          {
+            "sku": {
+              "value": "TLS-2020",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Carbide end mill 10 mm, 4 flute",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "50",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "2,702.90",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "135,145.00",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1088",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Anchor bolt 12 x 100 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "8",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "pcs",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "118.54",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "948.32",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "TLS-2050",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Tap and die set M3-M12",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "20",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "set",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "4,058.53",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "81,170.60",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1040",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Self-tapping screw 4.2 x 19 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "6",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "458.29",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "2,749.74",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1071",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Rivet nut M5, aluminium",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "30",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "box",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "880.33",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "26,409.90",
+              "confidence": "high"
+            }
+          },
+          {
+            "sku": {
+              "value": "FST-1060",
+              "confidence": "high"
+            },
+            "description": {
+              "value": "Steel wire, annealed 2 mm",
+              "confidence": "high"
+            },
+            "quantity": {
+              "value": "27.75",
+              "confidence": "high"
+            },
+            "unit_of_measure": {
+              "value": "kg",
+              "confidence": "high"
+            },
+            "unit_price": {
+              "value": "288.69",
+              "confidence": "high"
+            },
+            "line_total": {
+              "value": "8,011.15",
+              "confidence": "high"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

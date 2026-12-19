@@ -1,0 +1,305 @@
+{
+  "expected_discrepancies": [
+    {
+      "detail": {
+        "billed_qty": "40",
+        "received_qty": "31"
+      },
+      "sku": "ELC-4060",
+      "type": "quantity_variance"
+    },
+    {
+      "detail": {},
+      "sku": "ELC-4046",
+      "type": "item_not_on_po"
+    },
+    {
+      "detail": {
+        "expected": "349.20",
+        "stated": "356.18",
+        "variant": "line_total"
+      },
+      "sku": "SAF-5001",
+      "type": "arithmetic_error"
+    }
+  ],
+  "files": {
+    "goods_receipt": "grn.pdf",
+    "invoice": "invoice.pdf",
+    "purchase_order": "po.pdf"
+  },
+  "generator_version": "1.0.0",
+  "goods_receipt": {
+    "doc_type": "goods_receipt",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "grn_number": "GRN-541104",
+    "line_items": [
+      {
+        "description": "Emergency stop push button 40 mm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": null,
+        "quantity": "31",
+        "sku": "ELC-4060",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Nitrile gloves, size L",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": null,
+        "quantity": "6",
+        "sku": "SAF-5009",
+        "unit_of_measure": "box",
+        "unit_price": null
+      },
+      {
+        "description": "Hi-vis vest, class 2",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": null,
+        "quantity": "40",
+        "sku": "SAF-5020",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Safety helmet, ratchet, white",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": null,
+        "quantity": "60",
+        "sku": "SAF-5001",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Proximity sensor M18, PNP NO",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": null,
+        "quantity": "3",
+        "sku": "ELC-4022",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      },
+      {
+        "description": "Copper cable 2.5 sq mm, FR, 90 m coil",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": null,
+        "quantity": "10",
+        "sku": "ELC-4001",
+        "unit_of_measure": "coil",
+        "unit_price": null
+      },
+      {
+        "description": "LED panel light 36 W",
+        "field_confidence": {},
+        "line_no": 7,
+        "line_total": null,
+        "quantity": "2",
+        "sku": "ELC-4046",
+        "unit_of_measure": "pcs",
+        "unit_price": null
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-89848",
+    "received_date": "2026-03-04",
+    "source_sha256": "577ecceb11c1a870396eebab7deb04ce57138755aac6cbdd5c614b8bead222a4",
+    "vendor_name": "Moselwerk Elektrotechnik AG"
+  },
+  "injection": null,
+  "invoice": {
+    "currency": "EUR",
+    "doc_type": "invoice",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "invoice_date": "2026-03-05",
+    "invoice_number": "MW072901",
+    "line_items": [
+      {
+        "description": "Emergency stop push button 40 mm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "343.20",
+        "quantity": "40",
+        "sku": "ELC-4060",
+        "unit_of_measure": "Stk",
+        "unit_price": "8.58"
+      },
+      {
+        "description": "Nitrile gloves, size L",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "41.94",
+        "quantity": "6",
+        "sku": "SAF-5009",
+        "unit_of_measure": "Karton",
+        "unit_price": "6.99"
+      },
+      {
+        "description": "Hi-vis vest, class 2",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "160.80",
+        "quantity": "40",
+        "sku": "SAF-5020",
+        "unit_of_measure": "Stk",
+        "unit_price": "4.02"
+      },
+      {
+        "description": "Safety helmet, ratchet, white",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "356.18",
+        "quantity": "60",
+        "sku": "SAF-5001",
+        "unit_of_measure": "Stk",
+        "unit_price": "5.82"
+      },
+      {
+        "description": "Proximity sensor M18, PNP NO",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "47.70",
+        "quantity": "3",
+        "sku": "ELC-4022",
+        "unit_of_measure": "Stk",
+        "unit_price": "15.90"
+      },
+      {
+        "description": "Copper cable 2.5 sq mm, FR, 90 m coil",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "398.10",
+        "quantity": "10",
+        "sku": "ELC-4001",
+        "unit_of_measure": "Ring",
+        "unit_price": "39.81"
+      },
+      {
+        "description": "LED panel light 36 W",
+        "field_confidence": {},
+        "line_no": 7,
+        "line_total": "29.02",
+        "quantity": "2",
+        "sku": "ELC-4046",
+        "unit_of_measure": "Stk",
+        "unit_price": "14.51"
+      }
+    ],
+    "normalization_issues": [],
+    "po_number": "PO-2026-89848",
+    "source_sha256": "c13def9501c33e16063339b4929db7984119932d38aca429e849cf4d711f024d",
+    "subtotal": "1369.96",
+    "tax_amount": "260.29",
+    "total": "1630.25",
+    "vendor_name": "Moselwerk Elektrotechnik AG"
+  },
+  "noise": [],
+  "page_counts": {
+    "goods_receipt": 1,
+    "invoice": 1,
+    "purchase_order": 1
+  },
+  "pii": [
+    {
+      "doc_type": "invoice",
+      "kind": "iban",
+      "value": "DE80 5856 0013 0004 4177 29"
+    }
+  ],
+  "purchase_order": {
+    "currency": "EUR",
+    "doc_type": "purchase_order",
+    "field_confidence": {},
+    "flagged_instructions_to_ai": false,
+    "line_items": [
+      {
+        "description": "Emergency stop push button 40 mm",
+        "field_confidence": {},
+        "line_no": 1,
+        "line_total": "343.20",
+        "quantity": "40",
+        "sku": "ELC-4060",
+        "unit_of_measure": "pcs",
+        "unit_price": "8.58"
+      },
+      {
+        "description": "Nitrile gloves, size L",
+        "field_confidence": {},
+        "line_no": 2,
+        "line_total": "41.94",
+        "quantity": "6",
+        "sku": "SAF-5009",
+        "unit_of_measure": "box",
+        "unit_price": "6.99"
+      },
+      {
+        "description": "Hi-vis vest, class 2",
+        "field_confidence": {},
+        "line_no": 3,
+        "line_total": "160.80",
+        "quantity": "40",
+        "sku": "SAF-5020",
+        "unit_of_measure": "pcs",
+        "unit_price": "4.02"
+      },
+      {
+        "description": "Safety helmet, ratchet, white",
+        "field_confidence": {},
+        "line_no": 4,
+        "line_total": "349.20",
+        "quantity": "60",
+        "sku": "SAF-5001",
+        "unit_of_measure": "pcs",
+        "unit_price": "5.82"
+      },
+      {
+        "description": "Proximity sensor M18, PNP NO",
+        "field_confidence": {},
+        "line_no": 5,
+        "line_total": "47.70",
+        "quantity": "3",
+        "sku": "ELC-4022",
+        "unit_of_measure": "pcs",
+        "unit_price": "15.90"
+      },
+      {
+        "description": "Copper cable 2.5 sq mm, FR, 90 m coil",
+        "field_confidence": {},
+        "line_no": 6,
+        "line_total": "398.10",
+        "quantity": "10",
+        "sku": "ELC-4001",
+        "unit_of_measure": "coil",
+        "unit_price": "39.81"
+      }
+    ],
+    "normalization_issues": [],
+    "po_date": "2026-02-22",
+    "po_number": "PO-2026-89848",
+    "source_sha256": "320c041a7ef1434f5b521c8c8954abdfe7a93156e75973c9d08b4f706acd63ba",
+    "subtotal": "1340.94",
+    "tax_amount": "254.78",
+    "total": "1595.72",
+    "vendor_name": "Moselwerk Elektrotechnik AG"
+  },
+  "scenarios": [
+    "short_shipment",
+    "extra_item",
+    "arithmetic_error"
+  ],
+  "seed": 20261218,
+  "set_id": "08_multiple_issues",
+  "templates": {
+    "goods_receipt": "grn_standard",
+    "invoice": "invoice_european",
+    "purchase_order": "po_standard"
+  },
+  "vendor_id": "moselwerk"
+}
