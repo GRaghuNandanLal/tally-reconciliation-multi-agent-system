@@ -61,7 +61,7 @@ uv run python scripts/smoke_test.py https://tally-recon.onrender.com
 | `DATABASE_URL` | `fromDatabase.connectionString`, the internal URL. The app rewrites `postgresql://` to the `postgresql+psycopg://` async driver. |
 | `PUBLIC_BASE_URL` | Unset. The app falls back to Render's `RENDER_EXTERNAL_URL`. Set it only for a custom domain. |
 | `RENDER_GIT_COMMIT` | Injected by Render and reported by `/healthz`. The post-deploy job waits for it. |
-| `OPENAI_API_KEY`, `OPENAI_MODEL`, `LLM_INPUT_PRICE_PER_MTOK_USD`, `LLM_OUTPUT_PRICE_PER_MTOK_USD` | `sync: false`. Typed into the Render Dashboard when the Blueprint is created, never stored in git. Prices come from the provider's current price page. |
+| `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`, `LLM_INPUT_PRICE_PER_MTOK_USD`, `LLM_OUTPUT_PRICE_PER_MTOK_USD` | `sync: false`. Typed into the Render Dashboard when the Blueprint is created, never stored in git. Prices come from the provider's current price page. `OPENAI_BASE_URL` is blank for OpenAI, or any OpenAI-compatible endpoint that supports strict `json_schema` output (see §5.1). |
 | `DAILY_SPEND_CAP_USD`, `RUN_TOKEN_BUDGET`, `RATE_LIMIT_RUNS_PER_MINUTE` | Fixed in `render.yaml`: the public demo's hard limits. |
 | `TRUSTED_PROXY_IPS` | `*`. The app is reachable only through Render's proxy, so its `X-Forwarded-For` gives the real client IP for rate limiting. |
 
@@ -76,6 +76,25 @@ Both resources use Render's free plans, so the demo costs nothing. From Render's
 - The service's filesystem is ephemeral. The app keeps nothing there; all state is in PostgreSQL.
 
 To keep the demo up past 30 days, change `plan` in `render.yaml` to a paid plan (see Render's current pricing), or recreate the database.
+
+### 5.1 Running the model for free
+
+The public demo can run on Groq's free plan, which serves `openai/gpt-oss-120b` through
+an OpenAI-compatible API with strict structured outputs (constrained decoding). Set:
+
+| Variable | Value |
+|---|---|
+| `OPENAI_API_KEY` | a free key from console.groq.com |
+| `OPENAI_BASE_URL` | `https://api.groq.com/openai/v1` |
+| `OPENAI_MODEL` | `openai/gpt-oss-120b` |
+| `LLM_INPUT_PRICE_PER_MTOK_USD`, `LLM_OUTPUT_PRICE_PER_MTOK_USD` | `0` |
+
+The free plan's request and token limits are low, and Groq's rate-limits page has the
+current figures. A busy minute makes runs wait on the rate limit; once the daily quota
+is spent, extractions fail as `LLM_RATE_LIMITED`, and items go to the reviewer with
+facts only. Sample runs never call the model, so they keep working. Groq does not retain
+inference inputs by default. To switch to OpenAI later, change these five values; no
+code change is needed.
 
 ## 6. One-time setup
 

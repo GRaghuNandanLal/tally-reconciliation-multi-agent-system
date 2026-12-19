@@ -367,7 +367,7 @@ def create_llm(
     observers: Sequence[CallObserver] = (),
     provider: ChatProvider | None = None,
 ) -> ResilientLLM:
-    """The production LLM: OpenAI behind the resilience policy from settings.
+    """The production LLM: OpenAI (or ``OPENAI_BASE_URL``) behind the resilience policy.
 
     ``provider`` lets tests and the offline evaluation inject a fake provider while
     keeping every other part of the policy real.
@@ -375,7 +375,10 @@ def create_llm(
     if provider is None:
         if settings.openai_api_key is None:
             raise ValueError("OPENAI_API_KEY missing")  # settings validation prevents this
-        provider = OpenAIProvider(api_key=settings.openai_api_key.get_secret_value())
+        provider = OpenAIProvider(
+            api_key=settings.openai_api_key.get_secret_value(),
+            base_url=settings.openai_base_url,
+        )
     return ResilientLLM(
         provider,
         LLMPolicy.from_settings(settings),

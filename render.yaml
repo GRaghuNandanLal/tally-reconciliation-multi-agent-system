@@ -47,10 +47,12 @@ services:
         value: openai
       - key: OPENAI_API_KEY
         sync: false                   # entered in the Render Dashboard, never in git
+      - key: OPENAI_BASE_URL
+        sync: false                   # blank = OpenAI; Groq: https://api.groq.com/openai/v1
       - key: OPENAI_MODEL
         sync: false
       - key: LLM_INPUT_PRICE_PER_MTOK_USD
-        sync: false                   # copy from the provider's current price page
+        sync: false                   # provider's current price page; 0 on a free tier
       - key: LLM_OUTPUT_PRICE_PER_MTOK_USD
         sync: false
       - key: DAILY_SPEND_CAP_USD

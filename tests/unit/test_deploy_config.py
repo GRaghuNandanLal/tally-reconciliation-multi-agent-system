@@ -20,6 +20,7 @@ RENDER_RUNTIME = {
 }
 DASHBOARD_VALUES = {
     "OPENAI_API_KEY": "sk-placeholder",
+    "OPENAI_BASE_URL": "https://api.groq.com/openai/v1",
     "OPENAI_MODEL": "placeholder-model",
     "LLM_INPUT_PRICE_PER_MTOK_USD": "1.00",
     "LLM_OUTPUT_PRICE_PER_MTOK_USD": "4.00",

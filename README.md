@@ -148,7 +148,9 @@ API key is needed: samples replay recorded responses, and uploads are switched o
 
 To upload your own documents, copy `.env.example` to `.env` and set `OPENAI_API_KEY`,
 `OPENAI_MODEL` and the two price variables (from the provider's price page). Then run the
-last command without `LLM_PROVIDER=mock`.
+last command without `LLM_PROVIDER=mock`. Any OpenAI-compatible endpoint with strict
+structured outputs works through `OPENAI_BASE_URL`, including Groq's free plan
+([docs/deployment.md](docs/deployment.md#51-running-the-model-for-free)).
 
 ### Checks
 

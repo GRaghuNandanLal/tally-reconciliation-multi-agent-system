@@ -155,3 +155,19 @@ def test_render_git_commit_must_look_like_a_sha(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setenv("RENDER_GIT_COMMIT", "not a sha; rm -rf")
     with pytest.raises(ConfigError, match="RENDER_GIT_COMMIT"):
         load_settings(_env_file=None, llm_provider="mock")
+
+
+def test_openai_base_url_must_be_https_in_production() -> None:
+    common = {
+        "_env_file": None, "app_env": "production", "llm_provider": "openai",
+        "openai_api_key": "k", "openai_model": "m",
+        "llm_input_price_per_mtok_usd": "0", "llm_output_price_per_mtok_usd": "0",
+        "database_url": "postgresql://u:p@db/x", "public_base_url": "https://app.example.com",
+    }  # fmt: skip
+    ok = load_settings(**common, openai_base_url="https://api.groq.com/openai/v1")
+    assert ok.openai_base_url == "https://api.groq.com/openai/v1"
+    assert ok.llm_input_price_per_mtok_usd == Decimal("0")  # free providers price at zero
+    with pytest.raises(ConfigError, match="OPENAI_BASE_URL must use https"):
+        load_settings(**common, openai_base_url="http://api.groq.com/openai/v1")
+    with pytest.raises(ConfigError, match="OPENAI_BASE_URL"):
+        load_settings(_env_file=None, llm_provider="mock", openai_base_url="not a url")

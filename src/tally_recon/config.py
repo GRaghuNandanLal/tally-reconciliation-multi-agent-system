@@ -91,6 +91,9 @@ class Settings(BaseSettings):
     # LLM
     llm_provider: LLMProvider = LLMProvider.OPENAI
     openai_api_key: SecretStr | None = None
+    openai_base_url: str | None = Field(default=None, pattern=r"^https?://[^\s]+$")
+    """Any OpenAI-compatible Chat Completions endpoint (e.g. Groq's); unset = OpenAI.
+    It must support ``response_format`` json_schema with ``strict: true``."""
     openai_model: str | None = None
     openai_fallback_model: str | None = None
     llm_input_price_per_mtok_usd: NonNegativeDecimal | None = None
@@ -165,6 +168,8 @@ class Settings(BaseSettings):
                 problems.append("DATABASE_URL must be PostgreSQL when APP_ENV=production")
             if not self.public_base_url.startswith("https://"):
                 problems.append("PUBLIC_BASE_URL must use https when APP_ENV=production")
+            if self.openai_base_url and not self.openai_base_url.startswith("https://"):
+                problems.append("OPENAI_BASE_URL must use https when APP_ENV=production")
 
         if self.llm_backoff_max_s < self.llm_backoff_base_s:
             problems.append("LLM_BACKOFF_MAX_S must be >= LLM_BACKOFF_BASE_S")
