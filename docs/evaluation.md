@@ -9,15 +9,23 @@ not show. Results themselves live only in `eval/results.{json,md}`, written by
 ```bash
 uv run python scripts/generate_data.py --what eval    # 100 sets, deterministic from the seed
 uv run python scripts/run_eval.py                     # offline: no API key, about 10 s
-uv run python scripts/run_eval.py --mode live         # the configured OpenAI model (costs money)
+uv run python scripts/run_eval.py --mode live --out eval/live   # the configured model (costs money)
 ```
 
 Options: `--limit N` (first N sets by id), `--out DIR`, `--data-dir DIR`, and
 `--fail-under-f1 X`, which exits 1 if finding F1 is below `X` or any run ended `failed`
 (the CI smoke test runs `--limit 10 --fail-under-f1 1.0` offline).
 
-The README's results section is generated too. After a new run, refresh it from
-`eval/results.json`:
+Offline results live in `eval/`, live results in `eval/live/`. A live run is only worth
+committing if no model call failed: `error_codes` in its `results.json` must be empty,
+or the failures (rate limits, usually) are scored as missed findings and misread fields.
+A new OpenAI account's per-minute limit needs a more patient retry policy than the web
+app's for a batch run. The committed live run used `LLM_MAX_RETRIES=6`,
+`LLM_BACKOFF_BASE_S=2`, `LLM_BACKOFF_MAX_S=30`, `RUN_TIMEOUT_S=600` and
+`CIRCUIT_BREAKER_FAILURE_THRESHOLD=20`.
+
+The README's two results sections (live and offline) are generated too. After a new run,
+refresh them from `eval/live/results.json` and `eval/results.json`:
 
 ```bash
 uv run python scripts/sync_readme.py
@@ -26,8 +34,9 @@ uv run python scripts/sync_readme.py
 `tests/eval_harness/test_readme.py` fails if:
 
 - the committed README differs from what the committed results produce;
-- any figure in that section is missing from `eval/results.md`;
-- a result ratio appears anywhere else in the README.
+- any figure in a section is missing from that run's `results.md`;
+- a result ratio appears anywhere else in the README;
+- the committed live run has any failed model call, or did not cover every set.
 
 So the README can't quote a number the harness didn't produce.
 
