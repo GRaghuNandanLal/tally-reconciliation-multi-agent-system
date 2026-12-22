@@ -60,7 +60,9 @@ def _normalize(wire: BaseModel, sha: str) -> NormalizedDocument:
 async def extract_document(doc: IntakeDocument, llm: StructuredLLM) -> ExtractionOutcome:
     if doc.status is not IntakeStatus.ACCEPTED:
         raise ValueError("extract_document called with a rejected document")  # caller bug
-    system, user = extraction_prompt(doc.doc_type, doc.sanitized_text, doc.sha256)
+    system, user = extraction_prompt(
+        doc.doc_type, doc.sanitized_text, doc.sha256, from_image=doc.ocr is not None
+    )
     usage = LLMUsage()
     try:
         response = await llm.complete(

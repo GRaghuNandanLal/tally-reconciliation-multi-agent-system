@@ -34,13 +34,15 @@ cannot silently fall out of date.
 | `RouteNotFoundError` | `NOT_FOUND` | 404 | no | Unknown URL | Standard error shape |
 | `MethodNotAllowedError` | `METHOD_NOT_ALLOWED` | 405 | no | Wrong HTTP method | Standard error shape |
 | *`DocumentError`* | | | | | Scoped to one document; others continue |
-| `UnsupportedDocumentTypeError` | `DOC_UNSUPPORTED_TYPE` | 415 | no | Not a PDF or `.docx` by content (extension ignored); legacy `.doc`, macro-enabled and other Office files | Document rejected at intake |
-| `DocumentTooLargeError` | `DOC_TOO_LARGE` | 413 | no | `Content-Length` or streamed bytes exceed `MAX_UPLOAD_BYTES` | Rejected **before** the body is fully read |
-| `TooManyPagesError` | `DOC_TOO_MANY_PAGES` | 422 | no | Pages > `MAX_PAGES` | Rejected at intake |
+| `UnsupportedDocumentTypeError` | `DOC_UNSUPPORTED_TYPE` | 415 | no | Not a PDF, `.docx`, JPEG or PNG by content (extension ignored); legacy `.doc`, macro-enabled and other Office files | Document rejected at intake |
+| `DocumentTooLargeError` | `DOC_TOO_LARGE` | 413 | no | `Content-Length` or streamed bytes exceed `MAX_UPLOAD_BYTES`; or a picture has too many pixels | Rejected **before** the body is fully read, or before any pixel is unpacked |
+| `TooManyPagesError` | `DOC_TOO_MANY_PAGES` | 422 | no | Pages > `MAX_PAGES`, or scanned pages > `MAX_OCR_PAGES` | Rejected at intake |
 | `DocumentTextTooLongError` | `DOC_TEXT_TOO_LONG` | 422 | no | Extracted chars > `MAX_TEXT_CHARS` | Rejected at intake (no silent truncation) |
-| `CorruptDocumentError` | `DOC_CORRUPT` | 422 | no | The PDF or Word parser cannot read it, or it trips a safety limit | Rejected at intake |
+| `CorruptDocumentError` | `DOC_CORRUPT` | 422 | no | The PDF, Word or image parser cannot read it, or it trips a safety limit | Rejected at intake |
 | `EncryptedDocumentError` | `DOC_PASSWORD_PROTECTED` | 422 | no | PDF or Office file is encrypted | Rejected at intake |
-| `NoExtractableTextError` | `DOC_NO_TEXT` | 422 | no | No text (scan, photo, picture pasted into Word) | Rejected at intake; OCR is out of scope |
+| `NoExtractableTextError` | `DOC_NO_TEXT` | 422 | no | No text found, even by OCR; or a picture pasted into Word | Rejected at intake |
+| `UnreadableScanError` | `DOC_SCAN_UNREADABLE` | 422 | no | OCR's average confidence is below 70% | Rejected at intake with advice on retaking the photo; never guessed |
+| `OcrFailedError` | `DOC_OCR_FAILED` | 503 | no | Tesseract is missing, crashed, or passed `OCR_TIMEOUT_S` | Rejected at intake; text PDFs and Word files still work |
 | `EmptyDocumentError` | `DOC_EMPTY` | 422 | no | Zero bytes or zero pages | Rejected at intake |
 | *`ExtractionError`* | | | | | |
 | `ExtractionFailedError` | `EXTRACTION_FAILED` | 422 | no | Valid output but unusable (e.g. no line items, every key field null) | Document → `processing_failed` exception |
@@ -215,8 +217,8 @@ in the first 1 KiB → else `DOC_UNSUPPORTED_TYPE`; zero pages → `DOC_EMPTY`; 
 and the `ValueError`, `KeyError`, `TypeError`, `IndexError`, `AttributeError`,
 `struct.error`, `zlib.error`, `RecursionError` that malformed files trigger) map to
 `DOC_PASSWORD_PROTECTED` when the cause is `PDFPasswordIncorrect`/`PDFEncryptionError`,
-otherwise `DOC_CORRUPT`. Fewer than 20 non-space characters → `DOC_NO_TEXT` (scans; no
-OCR); more than `MAX_TEXT_CHARS` → `DOC_TEXT_TOO_LONG`. PDFs encrypted with only an owner
+otherwise `DOC_CORRUPT`. Scanned pages go to OCR (5.3). Fewer than 20 non-space characters
+in all → `DOC_NO_TEXT`; more than `MAX_TEXT_CHARS` → `DOC_TEXT_TOO_LONG`. PDFs encrypted with only an owner
 password open normally and are processed.
 
 ### 5.2 Word parsing failures
@@ -234,6 +236,26 @@ password open normally and are processed.
 
 Word files have no fixed pages, so `MAX_PAGES` does not apply (`page_count` is 0) and the
 text limit bounds them instead.
+
+### 5.3 Photos and scans
+
+`documents/images.py` decodes and cleans the picture (Pillow); `documents/ocr.py` runs
+Tesseract on it as a separate program: fixed arguments, no shell, a minimal environment
+without secrets, one page at a time, `OCR_TIMEOUT_S` per pass.
+
+* **Decoding.** Only JPEG and PNG. The pixel count is read from the header first (60 MP for
+  an ordinary JPEG, 16 MP for PNG and progressive JPEG, which must be unpacked whole), and
+  pictures are unpacked one at a time, so memory stays bounded. Tesseract never sees the uploaded bytes, only a PNG made from the
+  cleaned pixels.
+* **Which PDF pages count as scans.** A page with a picture and almost no text, or one
+  picture covering 80% of the page *even if it also has text*. Scanners add an invisible text
+  layer; it can be wrong, or say something the picture does not, so it is screened for
+  instructions to the AI but never used.
+* **Nothing read from a picture passes unchecked.** Each such document adds a
+  `read_from_image` finding, so even a clean match stops for a person. That finding cannot be
+  dismissed. If the reviewer does not confirm the values, no vendor email is drafted and the
+  invoice is not added to the duplicate-invoice history.
+* **The model** is told that the text came from a picture and must not correct digits.
 
 ## 6. Verifier rules
 

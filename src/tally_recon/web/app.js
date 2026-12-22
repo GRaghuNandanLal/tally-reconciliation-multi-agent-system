@@ -19,6 +19,7 @@ const LABELS = {
     duplicate_line_item: "Duplicate line item",
     suspected_prompt_injection: "Suspected prompt injection",
     processing_failed: "Could not be processed",
+    read_from_image: "Read from an image",
   },
   actions: {
     approve: "Approve payment",
@@ -158,7 +159,7 @@ function renderStart() {
     : "Model responses are replayed from a recording, so a sample costs nothing to run. Intake, matching, verification, approval and the audit trail run for real every time.";
   renderHistory();
   const mb = (state.config.max_upload_bytes / (1024 * 1024)).toFixed(0);
-  $("upload-limits").textContent = `PDF or Word (.docx), up to ${mb} MB per file; PDFs up to ${state.config.max_pages} pages. ${state.config.rate_limit_runs_per_minute} runs per minute per visitor.`;
+  $("upload-limits").textContent = `PDF, Word (.docx), JPG or PNG, up to ${mb} MB per file; PDFs up to ${state.config.max_pages} pages, or ${state.config.max_ocr_pages} if scanned. ${state.config.rate_limit_runs_per_minute} runs per minute per visitor.`;
 }
 
 async function startSample(sampleId, button) {
@@ -441,6 +442,7 @@ function renderDocuments(run) {
         doc.error ? h("p", { class: "alert bad", text: doc.error.message }) : null,
         outcome?.error ? h("p", { class: "alert bad", text: outcome.error.message }) : null,
         redacted.length ? h("p", { class: "alert", text: `Redacted before the model saw it: ${redacted.map(([k, n]) => `${n} ${k.replaceAll("_", " ")}`).join(", ")}` }) : null,
+        doc.ocr ? h("p", { class: "alert", text: `Read from an image (${doc.ocr.confidence}% average reading confidence). Check the values against the original.` }) : null,
         doc.injection_rules.length ? h("p", { class: "alert bad", text: "Contains text addressed to an AI. It was removed before extraction and flagged for review." }) : null,
       );
     }),
@@ -486,14 +488,35 @@ function renderReview(run) {
     $("review-progress").textContent = "";
     return;
   }
-  $("review").replaceChildren(...items.map((item) => reviewCard(item, decisions[item.discrepancy.id], awaiting)));
+  $("review").replaceChildren(...items.map((item) => reviewCard(item, decisions[item.discrepancy.id], awaiting, run)));
   const decided = items.filter((i) => decisions[i.discrepancy.id]).length;
   $("review-progress").textContent = `${decided} of ${items.length} decided`;
   show("finalize-row", awaiting);
   $("finalize").disabled = decided < items.length;
 }
 
-function reviewCard(item, decision, editable) {
+const LINE_FIELDS = [["sku", "SKU"], ["description", "Description"], ["quantity", "Qty"], ["unit_price", "Unit price"], ["line_total", "Line total"]];
+const EXTRA_FIELDS = [["currency", "Currency"], ["subtotal", "Subtotal"], ["tax_amount", "Tax"]];
+
+// Everything read from a photo or scan, so the reviewer can compare it with the original.
+function scannedValues(item, run) {
+  const name = item.discrepancy.facts.find((f) => f.key === "document")?.value ?? "";
+  const docType = name.replaceAll(" ", "_");
+  const doc = run.extractions.find((e) => e.doc_type === docType)?.document;
+  if (!doc) return null;
+  const header = [...HEADER_FIELDS[docType], ...EXTRA_FIELDS.filter(([key]) => key in doc)];
+  const columns = LINE_FIELDS.filter(([key]) => doc.line_items.some((line) => line[key] !== null));
+  const numeric = (key) => (["sku", "description"].includes(key) ? null : "num");
+  return h("div", { class: "scan-values" },
+    h("dl", { class: "kv" }, header.flatMap(([key, text]) => [h("dt", { text }), h("dd", { text: fmt(doc[key]) })])),
+    h("div", { class: "table-wrap" }, h("table", { class: "table" },
+      h("thead", {}, h("tr", {}, columns.map(([key, text]) => h("th", { class: numeric(key), text })))),
+      h("tbody", {}, doc.line_items.map((line) =>
+        h("tr", {}, columns.map(([key]) => h("td", { class: key === "sku" ? "mono" : numeric(key), text: fmt(line[key]) }))))))));
+}
+
+function reviewCard(item, decision, editable, run) {
+  const scan = item.discrepancy.type === "read_from_image";
   const d = item.discrepancy;
   const a = item.analysis;
   const facts = h("details", { class: "facts" },
@@ -502,9 +525,9 @@ function reviewCard(item, decision, editable) {
       d.facts.map((f) => h("tr", {}, h("td", { class: "mono", text: f.key }), h("td", { text: f.value }))))));
   const analysis = a
     ? h("div", { class: "analysis" },
-      h("span", { class: "label", text: "Model's explanation · checked against the matcher's numbers" }),
+      h("span", { class: "label", text: scan ? "Your check" : "Model's explanation · checked against the matcher's numbers" }),
       h("p", { text: a.explanation }),
-      h("p", {}, h("strong", { text: "Recommends: " }), label("actions", a.recommended_action)))
+      scan ? null : h("p", {}, h("strong", { text: "Recommends: " }), label("actions", a.recommended_action)))
     : h("div", { class: "analysis missing" },
       h("span", { class: "label", text: "No checked explanation" }),
       h("p", { text: item.failure_reason ?? "The explanation could not be verified, so only the matcher's facts are shown." }));
@@ -514,6 +537,7 @@ function reviewCard(item, decision, editable) {
       a ? h("span", { class: `tag ${{ high: "bad", medium: "warn", low: "" }[a.severity] ?? ""}`, text: `${a.severity} severity` }) : null,
       d.line?.sku ? h("span", { class: "chip mono", text: d.line.sku }) : null),
     h("p", { class: "matcher", text: d.summary }),
+    scan ? scannedValues(item, run) : null,
     analysis,
     facts,
   );
@@ -526,13 +550,14 @@ function reviewCard(item, decision, editable) {
 
 function decisionControls(item, decision) {
   const id = item.discrepancy.id;
+  const scan = item.discrepancy.type === "read_from_image";
   const box = h("div");
   const error = h("span", { class: "form-error", role: "alert" });
   const overridePanel = h("div", { class: `override${decision?.choice === "override" ? "" : " hidden"}` });
   const select = h("select", { "aria-label": "Final action" },
-    Object.entries(LABELS.actions).map(([value, text]) =>
+    Object.entries(LABELS.actions).filter(([value]) => !(scan && value === "approve")).map(([value, text]) =>
       h("option", { value, text, selected: decision?.override_action === value })));
-  const comment = h("textarea", { placeholder: "Why are you overriding? (required)", maxlength: "1000", "aria-label": "Override comment" });
+  const comment = h("textarea", { placeholder: scan ? "Which value is wrong? (required)" : "Why are you overriding? (required)", maxlength: "1000", "aria-label": "Override comment" });
   comment.value = decision?.comment ?? "";
   const save = async (body) => {
     error.textContent = "";
@@ -551,7 +576,7 @@ function decisionControls(item, decision) {
     class: `button small${decision?.choice === "approve" ? " selected" : ""}`, type: "button",
     disabled: !item.analysis, title: item.analysis ? "Accept the recommended action" : "No verified recommendation to approve",
     onclick: () => save({ choice: "approve" }),
-  }, item.analysis ? `Approve: ${label("actions", item.analysis.recommended_action).toLowerCase()}` : "Approve");
+  }, scan ? "Confirm: values match the original" : item.analysis ? `Approve: ${label("actions", item.analysis.recommended_action).toLowerCase()}` : "Approve");
   const reject = h("button", {
     class: `button small${decision?.choice === "reject" ? " selected" : ""}`, type: "button",
     title: "Dismiss this exception as a false positive", onclick: () => save({ choice: "reject" }),
@@ -559,7 +584,7 @@ function decisionControls(item, decision) {
   const override = h("button", {
     class: `button small${decision?.choice === "override" ? " selected" : ""}`, type: "button",
     onclick: () => overridePanel.classList.toggle("hidden"),
-  }, "Override…");
+  }, scan ? "A value is wrong…" : "Override…");
   overridePanel.append(select, comment, h("div", {},
     h("button", {
       class: "button small primary", type: "button",
@@ -568,7 +593,7 @@ function decisionControls(item, decision) {
         save({ choice: "override", override_action: select.value, comment: comment.value.trim() });
       },
     }, "Save override")));
-  box.append(h("div", { class: "decision" }, approve, reject, override, error), overridePanel);
+  box.append(h("div", { class: "decision" }, approve, scan ? null : reject, override, error), overridePanel);
   return box;
 }
 

@@ -65,6 +65,7 @@ def build_match_input(
             for doc_type, doc in intake.items()
             if doc.injection_findings
         },
+        read_from_image={t: doc.ocr for t, doc in intake.items() if doc.ocr is not None},
         history=tuple(history),
     )
 

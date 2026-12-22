@@ -13,6 +13,7 @@ Header rules
   * ``arithmetic_error``    subtotal != sum(q2(qty x price)); subtotal + tax != total
   * ``missing_grn``         no GRN was provided
   * ``suspected_prompt_injection``  the intake detector or the extraction model flagged text
+  * ``read_from_image``     the document was a photo or scan, so a person must check its values
 
 Line rules (lines paired by normalized SKU; description when a SKU is missing)
   * ``duplicate_line_item``  the same item twice on one document (quantities are summed)
@@ -39,7 +40,7 @@ import structlog
 from tally_recon.errors import ErrorInfo, MatchingError
 from tally_recon.normalization import reference_key, sku_key, vendor_key
 from tally_recon.schemas.common import DocumentType
-from tally_recon.schemas.documents import GoodsReceipt, Invoice, LineItem, PurchaseOrder
+from tally_recon.schemas.documents import GoodsReceipt, Invoice, LineItem, OcrInfo, PurchaseOrder
 from tally_recon.schemas.matching import (
     Discrepancy,
     DiscrepancyType,
@@ -82,6 +83,7 @@ class MatchInput:
     """Documents that were uploaded but failed intake or extraction."""
     injection_rules: Mapping[DocumentType, tuple[str, ...]] = field(default_factory=dict)
     """Intake detector rule ids per document."""
+    read_from_image: Mapping[DocumentType, OcrInfo] = field(default_factory=dict)
     history: Sequence[InvoiceFingerprint] = ()
 
 
@@ -246,6 +248,7 @@ class _Matcher:
         data = self.data
         for doc_type, error in data.unavailable.items():
             self._processing_failed(doc_type, error)
+        self._read_from_image()
         self._prompt_injection()
 
         inv, po, grn = data.invoice, data.purchase_order, data.goods_receipt
@@ -315,6 +318,25 @@ class _Matcher:
                 ],
                 f"The {DOC_LABEL[doc_type]} contains text addressed to an AI system (flagged by "
                 f"{' and '.join(sources)}). It was treated as data and did not affect matching.",
+            )
+
+    def _read_from_image(self) -> None:
+        """OCR can misread a digit without noticing, so a scan is never a clean match."""
+        for doc_type, ocr in self.data.read_from_image.items():
+            if doc_type in self.data.unavailable:
+                continue  # nothing was extracted; already reported as processing_failed
+            label = DOC_LABEL[doc_type]
+            self.add(
+                D.READ_FROM_IMAGE,
+                f"doc:{doc_type.value}",
+                [
+                    _text("document", label),
+                    Fact(key="ocr.pages", value=str(ocr.pages), kind=K.COUNT),
+                    Fact(key="ocr.confidence_pct", value=str(ocr.confidence), kind=K.PERCENT),
+                    Fact(key="ocr.unsure_words", value=str(ocr.unsure_words), kind=K.COUNT),
+                ],
+                f"The {label} was read from an image, so digits may be misread. "
+                "Compare the values with the original before relying on any finding.",
             )
 
     def _invoice_fields(self, inv: Invoice) -> None:

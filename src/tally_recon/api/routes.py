@@ -136,6 +136,7 @@ def build_router(settings: Settings) -> APIRouter:
             live_llm=rt.live_llm,
             max_upload_bytes=settings.max_upload_bytes,
             max_pages=settings.max_pages,
+            max_ocr_pages=settings.max_ocr_pages,
             rate_limit_runs_per_minute=settings.rate_limit_runs_per_minute,
         )
 

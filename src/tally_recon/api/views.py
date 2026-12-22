@@ -14,7 +14,7 @@ from tally_recon.audit import verify_chain
 from tally_recon.errors import ErrorInfo
 from tally_recon.schemas.api import SampleSet
 from tally_recon.schemas.common import DocumentType, FrozenModel, LLMUsage
-from tally_recon.schemas.documents import ExtractionOutcome, IntakeDocument, IntakeStatus
+from tally_recon.schemas.documents import ExtractionOutcome, IntakeDocument, IntakeStatus, OcrInfo
 from tally_recon.schemas.matching import MatchResult
 from tally_recon.schemas.review import ApprovalDecision, ReviewItem
 from tally_recon.schemas.run import AuditRecord, EmailDraft, NodeError, RunState, RunStatus
@@ -30,6 +30,8 @@ class DocumentView(FrozenModel):
     redacted: dict[str, int] = Field(default_factory=dict)
     """Counts per kind (bank account, IBAN, card). Values are never stored."""
     injection_rules: tuple[str, ...] = ()
+    ocr: OcrInfo | None = None
+    """Set when the text was read from a photo or scan."""
 
 
 class RunView(FrozenModel):
@@ -71,6 +73,7 @@ class ConfigView(FrozenModel):
     live_llm: bool
     max_upload_bytes: int
     max_pages: int
+    max_ocr_pages: int
     rate_limit_runs_per_minute: int
 
 
@@ -84,6 +87,7 @@ def document_view(doc: IntakeDocument) -> DocumentView:
         error=doc.error,
         redacted={r.kind.value: r.count for r in doc.redactions},
         injection_rules=tuple(sorted({f.rule_id for f in doc.injection_findings})),
+        ocr=doc.ocr,
     )
 
 

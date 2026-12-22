@@ -1,0 +1,224 @@
+{
+  "engine": "tesseract 5.3.0",
+  "sets": 100,
+  "results": {
+    "scan": {
+      "pages": 297,
+      "refused": {},
+      "values": {
+        "read": 8784,
+        "of": 8966,
+        "rate": 0.9797
+      },
+      "amounts_and_quantities": {
+        "read": 3692,
+        "of": 3706,
+        "rate": 0.9962
+      },
+      "pages_with_every_value": 150,
+      "confidence_min": 87,
+      "confidence_median": 94,
+      "by_field": {
+        "currency": {
+          "read": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "description": {
+          "read": 1280,
+          "of": 1324,
+          "rate": 0.9668
+        },
+        "grn_number": {
+          "read": 95,
+          "of": 97,
+          "rate": 0.9794
+        },
+        "invoice_date": {
+          "read": 100,
+          "of": 100,
+          "rate": 1.0
+        },
+        "invoice_number": {
+          "read": 99,
+          "of": 100,
+          "rate": 0.99
+        },
+        "line_total": {
+          "read": 891,
+          "of": 891,
+          "rate": 1.0
+        },
+        "po_date": {
+          "read": 83,
+          "of": 100,
+          "rate": 0.83
+        },
+        "po_number": {
+          "read": 292,
+          "of": 297,
+          "rate": 0.9832
+        },
+        "quantity": {
+          "read": 881,
+          "of": 891,
+          "rate": 0.9888
+        },
+        "quantity_received": {
+          "read": 433,
+          "of": 433,
+          "rate": 1.0
+        },
+        "received_date": {
+          "read": 97,
+          "of": 97,
+          "rate": 1.0
+        },
+        "sku": {
+          "read": 1320,
+          "of": 1324,
+          "rate": 0.997
+        },
+        "subtotal": {
+          "read": 197,
+          "of": 200,
+          "rate": 0.985
+        },
+        "tax_amount": {
+          "read": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "total": {
+          "read": 199,
+          "of": 200,
+          "rate": 0.995
+        },
+        "unit_of_measure": {
+          "read": 1281,
+          "of": 1324,
+          "rate": 0.9675
+        },
+        "unit_price": {
+          "read": 891,
+          "of": 891,
+          "rate": 1.0
+        },
+        "vendor_name": {
+          "read": 245,
+          "of": 297,
+          "rate": 0.8249
+        }
+      }
+    },
+    "photo": {
+      "pages": 297,
+      "refused": {},
+      "values": {
+        "read": 8526,
+        "of": 8966,
+        "rate": 0.9509
+      },
+      "amounts_and_quantities": {
+        "read": 3659,
+        "of": 3706,
+        "rate": 0.9873
+      },
+      "pages_with_every_value": 93,
+      "confidence_min": 81,
+      "confidence_median": 92,
+      "by_field": {
+        "currency": {
+          "read": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "description": {
+          "read": 1240,
+          "of": 1324,
+          "rate": 0.9366
+        },
+        "grn_number": {
+          "read": 95,
+          "of": 97,
+          "rate": 0.9794
+        },
+        "invoice_date": {
+          "read": 99,
+          "of": 100,
+          "rate": 0.99
+        },
+        "invoice_number": {
+          "read": 99,
+          "of": 100,
+          "rate": 0.99
+        },
+        "line_total": {
+          "read": 886,
+          "of": 891,
+          "rate": 0.9944
+        },
+        "po_date": {
+          "read": 87,
+          "of": 100,
+          "rate": 0.87
+        },
+        "po_number": {
+          "read": 282,
+          "of": 297,
+          "rate": 0.9495
+        },
+        "quantity": {
+          "read": 881,
+          "of": 891,
+          "rate": 0.9888
+        },
+        "quantity_received": {
+          "read": 433,
+          "of": 433,
+          "rate": 1.0
+        },
+        "received_date": {
+          "read": 97,
+          "of": 97,
+          "rate": 1.0
+        },
+        "sku": {
+          "read": 1241,
+          "of": 1324,
+          "rate": 0.9373
+        },
+        "subtotal": {
+          "read": 186,
+          "of": 200,
+          "rate": 0.93
+        },
+        "tax_amount": {
+          "read": 200,
+          "of": 200,
+          "rate": 1.0
+        },
+        "total": {
+          "read": 194,
+          "of": 200,
+          "rate": 0.97
+        },
+        "unit_of_measure": {
+          "read": 1181,
+          "of": 1324,
+          "rate": 0.892
+        },
+        "unit_price": {
+          "read": 879,
+          "of": 891,
+          "rate": 0.9865
+        },
+        "vendor_name": {
+          "read": 246,
+          "of": 297,
+          "rate": 0.8283
+        }
+      }
+    }
+  }
+}

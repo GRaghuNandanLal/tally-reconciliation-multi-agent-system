@@ -122,6 +122,7 @@ async def test_config_reports_mock_mode_and_limits(api: Api) -> None:
         "live_llm": False,
         "max_upload_bytes": api.runtime.settings.max_upload_bytes,
         "max_pages": api.runtime.settings.max_pages,
+        "max_ocr_pages": api.runtime.settings.max_ocr_pages,
         "rate_limit_runs_per_minute": 50,
     }
 

@@ -265,6 +265,8 @@ input[type="file"]::file-selector-button {
 .review-item { padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--rule); }
 .review-item:first-child { border-top: 0; padding-top: 0; }
 .review-item header { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; margin-bottom: 0.4rem; }
+.scan-values { margin-bottom: 0.9rem; }
+.scan-values .kv { margin: 0 0 0.6rem; }
 .review-item .matcher { color: var(--ink); margin-bottom: 0.7rem; }
 .analysis { border-left: 2px solid var(--rule-strong); padding: 0.1rem 0 0.1rem 0.9rem; margin: 0.6rem 0; }
 .analysis .label { display: block; margin-bottom: 0.3rem; color: var(--ink-3); }
@@ -303,7 +305,7 @@ details[open] > summary { margin-bottom: 1rem; }
   .hero, .ruled { grid-template-columns: 1fr; }
   .ruled { gap: 1rem; }
   .ruled-head p { max-width: 60ch; }
-  .run-layout { grid-template-columns: 1fr; }
+  .run-layout { grid-template-columns: minmax(0, 1fr); }
   .log-panel { position: static; max-height: 18rem; }
 }
 @media (max-width: 620px) {

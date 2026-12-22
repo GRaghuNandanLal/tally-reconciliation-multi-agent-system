@@ -44,6 +44,8 @@ class DiscrepancyType(StrEnum):
     DUPLICATE_LINE_ITEM = "duplicate_line_item"
     # Pipeline findings surfaced for review instead of crashing the run
     SUSPECTED_PROMPT_INJECTION = "suspected_prompt_injection"
+    READ_FROM_IMAGE = "read_from_image"
+    """A photo or scan: a person must compare the values with the original."""
     PROCESSING_FAILED = "processing_failed"
     """A document or line could not be processed (intake, extraction or matching failure)."""
 
@@ -74,6 +76,7 @@ DISCREPANCY_POLICY: dict[DiscrepancyType, DiscrepancyPolicy] = {
         (DiscrepancyType.DUPLICATE_LINE_ITEM, Severity.MEDIUM,
          {_A.HOLD, _A.REJECT, _A.REQUEST_CREDIT_NOTE}),
         (DiscrepancyType.SUSPECTED_PROMPT_INJECTION, Severity.HIGH, {_A.HOLD, _A.REJECT}),
+        (DiscrepancyType.READ_FROM_IMAGE, Severity.MEDIUM, {_A.APPROVE, _A.HOLD, _A.REJECT}),
         (DiscrepancyType.PROCESSING_FAILED, Severity.HIGH, {_A.HOLD}),
     ]
 }  # fmt: skip

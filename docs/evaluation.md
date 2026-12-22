@@ -136,10 +136,22 @@ completion), median and p95 (nearest rank), on whatever machine ran the harness.
 **Tokens and cost.** Summed from each run's usage, priced with the configured per-million
 token rates. Rejected and failed calls are not billed.
 
-## 5. Limitations
+## 5. Photos and scans (separate check)
+
+`scripts/run_ocr_eval.py` renders each evaluation PDF, damages it from a fixed seed, reads it
+with the app's own OCR step, and counts how many printed values appear in the text exactly
+(ignoring spaces). *scan*: 200 dpi, slight tilt, grain, JPEG. *photo*: perspective, dark desk,
+shadow, blur, grain, JPEG. There is no language model and no cost. The settings were tuned on
+the demo documents only; the 100 evaluation sets were kept for the final measurement.
+
+It measures reading, not reconciliation, so its numbers must not be mixed with the main
+results, and simulated damage is easier than real photos. Results depend on the Tesseract
+version, which is recorded in `eval/ocr/ocr_results.json`.
+
+## 6. Limitations
 
 * **Synthetic data, one author.** The generator, its templates and the pipeline were
-  written together. Real supplier documents are messier (scans, unusual layouts,
+  written together. Real supplier documents are messier (real scans, unusual layouts,
   handwriting, multi-page tables), and a real benchmark would need them.
 * **Small counts.** With 100 sets, several discrepancy types and the injection pool have
   single-digit support; one set moves those rates by over ten points. Read the counts,

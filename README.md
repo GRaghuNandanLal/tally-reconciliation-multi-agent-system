@@ -59,7 +59,7 @@ it.
 
 | Agent | Uses an LLM | What it does |
 |---|---|---|
-| **Intake & Security** | no | Accepts PDF and Word (`.docx`), decided by content, not filename. Checks size (before the body is read), pages, encryption and text. Redacts IBANs, account and card numbers. Replaces suspected instructions to an AI with a marker and raises a finding for the reviewer. |
+| **Intake & Security** | no | Accepts PDF, Word (`.docx`), and photos or scans (JPG, PNG, scanned PDF), decided by content, not filename. Pictures are read with Tesseract on the server, before any model call, and always need a person's check. Checks size (before the body is read), pages, encryption and text. Redacts IBANs, account and card numbers. Replaces suspected instructions to an AI with a marker and raises a finding for the reviewer. |
 | **Extraction** | yes | One structured-output call per document, run concurrently. The model transcribes strings with a confidence per field; Python parses every number and date. |
 | **Matching** | no | Pairs lines by normalised SKU and checks price (±2%), quantity (exact), arithmetic, currency, PO references, missing GRN, items not on the PO, duplicate invoices against vendor history, and more. A root-cause finding suppresses the checks that would only repeat it, and records that it did. |
 | **Exception Analyst** | yes | Explains each finding, rates severity and recommends an action. It may cite only facts the matcher produced. |
@@ -192,6 +192,7 @@ because model output is not deterministic.
 ## Run it locally
 
 Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is installed by uv if needed.
+Reading photos and scans also needs [Tesseract](https://tesseract-ocr.github.io/) (included in the Docker image); everything else works without it.
 
 ```bash
 git clone <this repository> tally-recon && cd tally-recon
@@ -244,12 +245,12 @@ The public demo has these protections:
 
 ## Known limitations
 
-- **No live-model numbers yet.** The results above are offline. They measure everything except the model. Extraction and explanation quality need `run_eval.py --mode live` with an API key.
 - **The demo samples replay offline recordings.** The committed sample responses were recorded with the same offline oracle, not a real model, and the UI says so. They can be re-recorded with `scripts/record_demo_cache.py --live`.
 - **Synthetic data, one author.** The generator, its templates and the pipeline were written together. Real supplier documents are messier: scans, unusual layouts, multi-page tables.
 - **Small counts.** Several rows rest on single-digit support, where one set moves a rate by over ten points. Read the counts, not just the percentages.
 - **Optimistic injection results.** The held-out injection texts were never used for tuning, but the detector's author wrote them, so a determined attacker would do better than the block rate suggests.
-- **Text documents only.** PDFs and Word files need real text: there is no OCR for scans or photos. The evaluation covers PDFs, not Word files. There is also no currency conversion: a currency mismatch is flagged, not converted. Tax rates are not checked, only tax arithmetic.
+- **Photos and scans can be misread.** OCR sometimes gets a digit wrong with high confidence, so every such document stops for a person, even when everything matches. The main evaluation covers only PDFs with real text. A [separate check](eval/ocr/ocr_results.json) damages the same 100 synthetic sets to look like scans and phone photos, and counts the printed values that OCR reads exactly: 97.97% on scans and 95.09% on photos (99.62% and 98.73% for amounts and quantities). The damage is simulated, no real photos were used, and the language model is not part of that check. Handwriting is not supported.
+- **Other gaps.** The evaluation does not cover Word files. There is also no currency conversion: a currency mismatch is flagged, not converted. Tax rates are not checked, only tax arithmetic.
 - **One process.** Runs execute in-process with asyncio. Scaling out would need a job queue and a shared event channel.
 - **Free hosting.** The service sleeps when idle and takes about a minute to wake. The free database expires 30 days after creation.
 

@@ -67,6 +67,11 @@ DOCUMENT: a goods received note (GRN) recorded by the buyer's warehouse.
 - quantity_received: the RECEIVED quantity column, not the ordered quantity.""",
 }
 
+OCR_NOTE = """\
+THIS TEXT WAS READ FROM AN IMAGE and may contain misread characters. Copy values exactly \
+as they appear. Never correct, complete or guess a digit, even if a total does not add up. \
+Use confidence "low" for any value that looks damaged."""
+
 _TASK = "Transcribe the fields of the following {kind} into the required JSON schema."
 
 
@@ -79,7 +84,9 @@ def fence(text: str, nonce: str) -> str:
     return f"<document-{nonce}>\n{safe}\n</document-{nonce}>"
 
 
-def extraction_prompt(doc_type: DocumentType, text: str, sha256_hex: str) -> tuple[str, str]:
+def extraction_prompt(
+    doc_type: DocumentType, text: str, sha256_hex: str, *, from_image: bool = False
+) -> tuple[str, str]:
     """Return ``(system, user)`` messages for extracting one document."""
     nonce = fence_nonce(sha256_hex)
     system = "\n\n".join(
@@ -88,6 +95,7 @@ def extraction_prompt(doc_type: DocumentType, text: str, sha256_hex: str) -> tup
             SECURITY_PREAMBLE.format(nonce=nonce),
             EXTRACTION_RULES,
             DOC_GUIDANCE[doc_type],
+            *([OCR_NOTE] if from_image else []),
         ]
     )
     kind = doc_type.value.replace("_", " ")

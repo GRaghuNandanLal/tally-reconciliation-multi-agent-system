@@ -43,6 +43,8 @@ class ErrorCode(StrEnum):
     DOC_CORRUPT = "DOC_CORRUPT"
     DOC_PASSWORD_PROTECTED = "DOC_PASSWORD_PROTECTED"  # noqa: S105 - an error code, not a secret
     DOC_NO_TEXT = "DOC_NO_TEXT"
+    DOC_SCAN_UNREADABLE = "DOC_SCAN_UNREADABLE"
+    DOC_OCR_FAILED = "DOC_OCR_FAILED"
     DOC_EMPTY = "DOC_EMPTY"
 
     # Extraction
@@ -204,7 +206,7 @@ class DocumentError(AppError, abstract=True):
 class UnsupportedDocumentTypeError(DocumentError):
     code = ErrorCode.DOC_UNSUPPORTED_TYPE
     http_status = 415
-    default_message = "Only PDF and Word (.docx) files are supported."
+    default_message = "Only PDF, Word (.docx), JPG and PNG files are supported."
 
 
 class DocumentTooLargeError(DocumentError):
@@ -235,9 +237,26 @@ class EncryptedDocumentError(DocumentError):
 
 class NoExtractableTextError(DocumentError):
     code = ErrorCode.DOC_NO_TEXT
+    default_message = "No readable text was found in the file."
+
+
+class UnreadableScanError(DocumentError):
+    """OCR read the image, but too unreliably to use."""
+
+    code = ErrorCode.DOC_SCAN_UNREADABLE
     default_message = (
-        "No readable text was found. Scans and photos are not supported; "
-        "upload a text-based PDF or Word file."
+        "The image is too unclear to read reliably. Retake it straight on, in good light "
+        "and in focus, or upload the original PDF or Word file."
+    )
+
+
+class OcrFailedError(DocumentError):
+    """The OCR program is missing, crashed or ran out of time."""
+
+    code = ErrorCode.DOC_OCR_FAILED
+    http_status = 503
+    default_message = (
+        "We couldn't read this image right now. Try again, or upload the original PDF or Word file."
     )
 
 

@@ -19,6 +19,10 @@ class DocumentLimits:
     max_bytes: int
     max_pages: int
     max_chars: int
+    max_ocr_pages: int = 3
+    ocr_command: str = "tesseract"
+    ocr_timeout_s: float = 60.0
+    """Per page."""
 
 
 @dataclass(frozen=True)
@@ -29,6 +33,11 @@ class DocumentText:
     hidden_text: str = ""
     """Text a person opening the file would not see. Screened for instructions aimed at
     the AI, but never sent to a model."""
+    ocr_pages: int = 0
+    """Pages read from an image. Above 0, a person must check the values."""
+    ocr_confidence: int | None = None
+    """0-100, over all words read from images."""
+    ocr_unsure_words: int = 0
 
 
 def check_size(data: bytes, limits: DocumentLimits) -> None:

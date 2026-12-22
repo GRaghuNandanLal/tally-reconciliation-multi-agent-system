@@ -61,6 +61,14 @@ class IntakeStatus(StrEnum):
     REJECTED = "rejected"
 
 
+class OcrInfo(FrozenModel):
+    """The document (or part of it) was read from a picture, so values may be misread."""
+
+    pages: PositiveInt
+    confidence: Annotated[int, Field(ge=0, le=100)]
+    unsure_words: NonNegativeInt
+
+
 class IntakeDocument(FrozenModel):
     doc_type: DocumentType
     filename: Annotated[str, Field(max_length=255)]
@@ -75,6 +83,7 @@ class IntakeDocument(FrozenModel):
     """Redacted text with injection spans neutralised. The only text an LLM ever sees."""
     redactions: tuple[Redaction, ...] = ()
     injection_findings: tuple[InjectionFinding, ...] = ()
+    ocr: OcrInfo | None = None
 
 
 # --------------------------------------------------------------------------- #

@@ -58,6 +58,8 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: { version: "${{ env.UV_VERSION }}", python-version: "${{ env.PYTHON_VERSION }}", enable-cache: true }
       - run: uv sync --locked
+      - name: Install Tesseract (photo and scan tests)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
       - name: Tests on SQLite, coverage gate (>= 85% of src/)
         run: uv run pytest --cov
       - name: Committed demo sets are what the seed produces
@@ -89,6 +91,8 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: { version: "${{ env.UV_VERSION }}", python-version: "${{ env.PYTHON_VERSION }}", enable-cache: true }
       - run: uv sync --locked
+      - name: Install Tesseract (photo and scan tests)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
       - name: Full test suite on PostgreSQL
         run: uv run pytest
 
@@ -148,6 +152,9 @@ jobs:
           test "$(docker run --rm --entrypoint id tally-recon:ci -u)" = "10001"
           docker run --rm --entrypoint sh tally-recon:ci -c \
             'test ! -e /app/tests && test ! -e /app/.env && test ! -e /app/data/eval && test ! -e /usr/local/bin/uv'
+      - name: Image can read a photo
+        run: |
+          docker run --rm -i --entrypoint python tally-recon:ci - < scripts/check_ocr.py
       - name: Start the production image against PostgreSQL
         run: |
           # Production config with a placeholder key: samples replay recorded responses,

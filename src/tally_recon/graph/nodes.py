@@ -21,6 +21,7 @@ from tally_recon.agents.approval import (
     follow_up_items,
     require_complete,
     resolve_decision,
+    scans_confirmed,
 )
 from tally_recon.agents.communication import draft_email, email_nonce_seed
 from tally_recon.agents.extraction import extract_all
@@ -37,7 +38,7 @@ from tally_recon.pipeline import build_match_input
 from tally_recon.samples import SampleLibrary
 from tally_recon.schemas.common import DocumentType, LLMUsage
 from tally_recon.schemas.documents import IntakeStatus, Invoice
-from tally_recon.schemas.matching import InvoiceFingerprint, MatchTolerances
+from tally_recon.schemas.matching import DiscrepancyType, InvoiceFingerprint, MatchTolerances
 from tally_recon.schemas.review import ApprovalDecision, DecisionInput, VerificationResult
 from tally_recon.schemas.run import ErrorScope, NodeError, RunState, RunStatus
 
@@ -148,7 +149,11 @@ async def analyze(state: RunState, deps: Deps) -> Step:
     round_ = state.analysis_round + 1
     targets: list[tuple[Any, VerificationResult | None]]
     if round_ == 1:
-        targets = [(d, None) for d in state.match.discrepancies]
+        targets = [
+            (d, None)
+            for d in state.match.discrepancies
+            if d.type is not DiscrepancyType.READ_FROM_IMAGE  # a fixed check, not a judgement
+        ]
     else:
         targets = [
             (d, v)
@@ -292,6 +297,10 @@ async def communicate(state: RunState, deps: Deps) -> Step:
 def run_summary(state: RunState) -> str:
     if state.match is None or not state.match.discrepancies:
         return "Clean three-way match: no exceptions."
+    if all(d.type is DiscrepancyType.READ_FROM_IMAGE for d in state.match.discrepancies):
+        if scans_confirmed(state.review_items, state.decisions):
+            return "Clean three-way match. A reviewer confirmed the values read from images."
+        return "No mismatches found, but a reviewer did not confirm the values read from images."
     counts = Counter(d.outcome.value for d in state.decisions)
     parts = ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in sorted(counts.items()))
     email = " Vendor email drafted." if state.email_draft else ""
@@ -313,7 +322,8 @@ def fingerprint(invoice: Invoice | None) -> InvoiceFingerprint | None:
 async def finalize(state: RunState, deps: Deps) -> Step:
     summary = run_summary(state)
     fp = fingerprint(invoice_of(state))
-    if fp is not None and state.sample_id is None:
+    confirmed = scans_confirmed(state.review_items, state.decisions)
+    if fp is not None and state.sample_id is None and confirmed:
         await deps.store.record_invoice(state.run_id, fp)
     return Step(  # status + run_completed: published by the service after the checkpoint
         update={"status": RunStatus.COMPLETED, "summary": summary},

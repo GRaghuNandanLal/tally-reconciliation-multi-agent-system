@@ -3,6 +3,8 @@ run; it becomes a ``processing_failed`` item the reviewer can see and act on."""
 
 from __future__ import annotations
 
+from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -17,6 +19,7 @@ from tally_recon.schemas.matching import DiscrepancyType
 from tally_recon.schemas.run import ErrorScope, RunState, RunStatus
 from tests.docx_factory import ENOUGH, make_docx, para, run
 from tests.fakes import FactfulLLM, TamperingLLM, schemas_requested
+from tests.image_factory import encode, text_page
 from tests.pdf_factory import make_image_only_pdf, make_pdf
 from tests.support import INJECTION, PRICE, demo, open_service, run_to_pause
 
@@ -71,6 +74,32 @@ async def test_rejected_upload_becomes_a_reviewable_item(
     assert {"error_code": code.value}.items() <= facts_of(state, DiscrepancyType.PROCESSING_FAILED)[
         0
     ].items()
+
+
+@pytest.mark.parametrize(
+    ("confidence", "exit_code", "code"),
+    [
+        pytest.param(41, 0, ErrorCode.DOC_SCAN_UNREADABLE,
+                     marks=pytest.mark.covers(ErrorCode.DOC_SCAN_UNREADABLE)),
+        pytest.param(95, 1, ErrorCode.DOC_OCR_FAILED,
+                     marks=pytest.mark.covers(ErrorCode.DOC_OCR_FAILED)),
+    ],
+)  # fmt: skip
+async def test_photo_that_cannot_be_read_becomes_a_reviewable_item(
+    db_url: str, tmp_path: Path, confidence: int, exit_code: int, code: ErrorCode
+) -> None:
+    word = "\\t".join(["5", *"11111", "10", "20", "300", "40", str(confidence), "x" * 40])
+    program = tmp_path / "ocr"
+    program.write_text(f"#!/bin/sh\ncat >/dev/null\nprintf 'head\\n{word}\\n'\nexit {exit_code}\n")
+    program.chmod(0o755)
+    limits = replace(SMALL, ocr_command=str(program))
+    async with open_service(db_url, FactfulLLM(truth=demo(PRICE).truth), limits=limits) as (svc, _):
+        run_id, status = await run_to_pause(svc, PRICE, invoice=encode(text_page("Total 9.80")))
+        state = await svc.get_state(run_id)
+    assert status is RunStatus.AWAITING_APPROVAL
+    error = state.documents[DocumentType.INVOICE].error
+    assert error is not None and error.code is code
+    assert {i.discrepancy.type for i in state.review_items} == {DiscrepancyType.PROCESSING_FAILED}
 
 
 async def test_word_invoice_goes_through_the_whole_run(db_url: str) -> None:

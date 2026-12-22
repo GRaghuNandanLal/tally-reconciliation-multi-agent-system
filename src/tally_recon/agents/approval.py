@@ -15,6 +15,7 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 
 from tally_recon.errors import ErrorInfo, InputValidationError, RunStateConflictError
+from tally_recon.schemas.common import RecommendedAction, Severity
 from tally_recon.schemas.matching import Discrepancy, DiscrepancyType
 from tally_recon.schemas.review import (
     ACTION_TO_OUTCOME,
@@ -32,8 +33,37 @@ from tally_recon.schemas.review import (
 VENDOR_ACTIONABLE = frozenset(DiscrepancyType) - {
     DiscrepancyType.SUSPECTED_PROMPT_INJECTION,  # internal security matter
     DiscrepancyType.PROCESSING_FAILED,  # our processing problem, not the vendor's
+    DiscrepancyType.READ_FROM_IMAGE,  # our reading of the document, not the vendor's error
 }
 """Discrepancy types a vendor email may mention."""
+
+
+def scan_check(d: Discrepancy) -> ReviewItem:
+    """The card that makes a person check a photo or scan. No model is asked: the text is
+    fixed, and approving it means "the values match the original"."""
+    return ReviewItem(
+        discrepancy=d,
+        status=ReviewItemStatus.VERIFIED,
+        analysis=ExceptionAnalysis(
+            discrepancy_id=d.id,
+            explanation="Compare every value read from this document with the original. "
+            "Confirm only if they all match. If any value is wrong, say which one and put "
+            "the invoice on hold or reject it.",
+            severity=Severity.MEDIUM,
+            recommended_action=RecommendedAction.APPROVE,
+            cited_facts=(),
+            attempt=1,
+        ),
+    )
+
+
+def scans_confirmed(items: Sequence[ReviewItem], decisions: Sequence[ApprovalDecision]) -> bool:
+    """False if a reviewer did not confirm the values read from some image. Those values
+    must then not reach a vendor email or the duplicate-invoice history."""
+    scans = {
+        i.discrepancy.id for i in items if i.discrepancy.type is DiscrepancyType.READ_FROM_IMAGE
+    }
+    return all(d.outcome is FinalOutcome.APPROVED for d in decisions if d.discrepancy_id in scans)
 
 
 def build_review_items(
@@ -47,6 +77,9 @@ def build_review_items(
     matcher's facts and deterministic summary only."""
     items = []
     for d in discrepancies:
+        if d.type is DiscrepancyType.READ_FROM_IMAGE:
+            items.append(scan_check(d))
+            continue
         analysis, verification = analyses.get(d.id), verifications.get(d.id)
         if analysis is not None and verification is not None and verification.passed:
             items.append(
@@ -91,6 +124,14 @@ def resolve_decision(
             )
         outcome = ACTION_TO_OUTCOME[item.analysis.recommended_action]
     elif decision.choice is ReviewerChoice.REJECT:
+        if item.discrepancy.type is DiscrepancyType.READ_FROM_IMAGE:
+            raise InputValidationError(
+                f"scan check dismissed: {item.discrepancy.id}",
+                field_errors={
+                    "choice": "Confirm the values against the original, or choose Override."
+                },
+                message="A document read from an image cannot be dismissed unchecked.",
+            )
         outcome = FinalOutcome.DISMISSED
     else:
         if decision.override_action is None:  # pragma: no cover - DecisionInput guarantees
@@ -121,7 +162,10 @@ def require_complete(
 def follow_up_items(
     items: Sequence[ReviewItem], decisions: Sequence[ApprovalDecision]
 ) -> tuple[tuple[ReviewItem, ApprovalDecision], ...]:
-    """Items the vendor must hear about: a follow-up outcome on a vendor-actionable type."""
+    """Items the vendor must hear about: a follow-up outcome on a vendor-actionable type.
+    None if a scan was not confirmed: the finding may only be a misread digit."""
+    if not scans_confirmed(items, decisions):
+        return ()
     by_id = {d.discrepancy_id: d for d in decisions}
     return tuple(
         (item, by_id[item.discrepancy.id])

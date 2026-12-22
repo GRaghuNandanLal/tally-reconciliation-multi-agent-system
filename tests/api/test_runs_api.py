@@ -12,6 +12,7 @@ from tally_recon.llm.replay import ReplayLLM
 from tests.docx_factory import make_docx
 from tests.failure_modes.fake_openai import FakeOpenAI, error, times
 from tests.http_support import Api, SettingsFactory, assert_error_shape, serve
+from tests.image_factory import needs_tesseract, photo_of
 from tests.support import MULTI, PRICE, uploads
 
 
@@ -254,6 +255,17 @@ async def test_word_upload_is_accepted(api: Api) -> None:
     )
     grn = next(d for d in run["documents"] if d["doc_type"] == "goods_receipt")
     assert (grn["status"], grn["error"], grn["page_count"]) == ("accepted", None, 0)
+
+
+@needs_tesseract
+async def test_photo_upload_is_accepted_and_marked(api: Api) -> None:
+    files = files_for(PRICE)
+    files["goods_receipt"] = ("grn.jpg", photo_of(PRICE, "goods_receipt"), "image/jpeg")
+    run = await api.wait_for(
+        (await api.client.post("/api/runs", files=files)).json()["run_id"], "awaiting_approval"
+    )
+    grn = next(d for d in run["documents"] if d["doc_type"] == "goods_receipt")
+    assert (grn["status"], grn["error"], grn["ocr"]["pages"]) == ("accepted", None, 1)
 
 
 async def test_upload_of_an_unsupported_file_is_reported_per_document(api: Api) -> None:

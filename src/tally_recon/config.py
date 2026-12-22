@@ -99,7 +99,7 @@ class Settings(BaseSettings):
     llm_input_price_per_mtok_usd: NonNegativeDecimal | None = None
     llm_output_price_per_mtok_usd: NonNegativeDecimal | None = None
     llm_call_timeout_s: PositiveFloat = 30.0
-    run_timeout_s: PositiveFloat = 180.0
+    run_timeout_s: PositiveFloat = 300.0
     llm_max_retries: Annotated[int, Field(ge=0, le=6)] = 3
     llm_backoff_base_s: PositiveFloat = 0.5
     llm_backoff_max_s: PositiveFloat = 8.0
@@ -112,6 +112,11 @@ class Settings(BaseSettings):
     max_upload_bytes: PositiveInt = 5 * 1024 * 1024
     max_pages: PositiveInt = 10
     max_text_chars: PositiveInt = 60_000
+    max_ocr_pages: PositiveInt = 3
+    """Scanned pages per document. Reading a picture is far slower than reading text."""
+    ocr_command: str = "tesseract"
+    ocr_timeout_s: PositiveFloat = 60.0
+    """Per page and pass."""
     rate_limit_runs_per_minute: PositiveInt = 5
 
     # Demo samples and streaming

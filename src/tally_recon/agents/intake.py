@@ -20,7 +20,7 @@ from tally_recon.documents.base import DocumentLimits
 from tally_recon.documents.reader import read_document
 from tally_recon.errors import DocumentError, PromptInjectionDetected
 from tally_recon.schemas.common import DocumentType
-from tally_recon.schemas.documents import IntakeDocument, IntakeStatus
+from tally_recon.schemas.documents import IntakeDocument, IntakeStatus, OcrInfo
 from tally_recon.security.injection import scan
 from tally_recon.security.redaction import redact
 
@@ -41,6 +41,9 @@ def limits_from(settings: Settings) -> DocumentLimits:
         max_bytes=settings.max_upload_bytes,
         max_pages=settings.max_pages,
         max_chars=settings.max_text_chars,
+        max_ocr_pages=settings.max_ocr_pages,
+        ocr_command=settings.ocr_command,
+        ocr_timeout_s=settings.ocr_timeout_s,
     )
 
 
@@ -88,6 +91,13 @@ def intake_document(upload: Upload, limits: DocumentLimits) -> IntakeDocument:
         sanitized_text=scanned.text,
         redactions=redacted.redactions,
         injection_findings=findings,
+        ocr=OcrInfo(
+            pages=content.ocr_pages,
+            confidence=content.ocr_confidence or 0,
+            unsure_words=content.ocr_unsure_words,
+        )
+        if content.ocr_pages
+        else None,
     )
 
 

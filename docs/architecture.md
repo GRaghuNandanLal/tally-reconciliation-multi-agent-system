@@ -115,7 +115,7 @@ Notes on the graph:
 
 ```mermaid
 flowchart LR
-    PDF[PDF or .docx bytes] -->|pdfplumber / docx reader| T[raw text]
+    PDF[PDF, .docx or image bytes] -->|pdfplumber / docx reader / Tesseract OCR| T[raw text]
     T -->|redact + neutralise| ID[IntakeDocument<br/>sanitized_text]
     ID -->|LLM structured output| W[LLMInvoice / LLMPurchaseOrder / LLMGoodsReceipt<br/>strings + confidence]
     W -->|normalize: Decimal, date, ISO currency| N[Invoice / PurchaseOrder / GoodsReceipt]
@@ -171,6 +171,7 @@ Key schema decisions:
 | `invalid_quantity` | quantity ≤ 0 | – |
 | `duplicate_line_item` | same SKU appears twice on one document | – |
 | `suspected_prompt_injection` | intake detector fired, or the extraction model set `contains_instructions_to_ai` | – |
+| `read_from_image` | the document was a photo or scan; a person must confirm its values, and it cannot be dismissed | – |
 | `processing_failed` | a document or line could not be processed | – |
 
 **Cascade suppression:** a root-cause finding suppresses checks whose result would only be its
@@ -314,11 +315,14 @@ otherwise falls back to the system's own grotesk and monospace faces.
 
 Uploaded documents are untrusted input (rule 6). Defence in depth:
 
-1. **Intake validation**: type decided by content (PDF header, or a zip whose main part is
-   a Word document), size checked from `Content-Length` *and* while
+1. **Intake validation**: type decided by content (PDF, JPEG or PNG header, or a zip whose
+   main part is a Word document), size checked from `Content-Length` *and* while
    streaming, page count, encrypted files, text presence, text length. Word files are
    unpacked in memory under a hard cap; macros, DTDs and external links are never used.
-   Hidden Word text is screened and reported but never sent to the model.
+   Hidden Word text is screened and reported but never sent to the model. Pictures have
+   their pixel count checked before unpacking and are read by Tesseract on our own server,
+   so redaction and injection screening still happen before any LLM call
+   ([error-handling.md §5.3](error-handling.md)).
 2. **Redaction before any LLM call** (`security/redaction.py`): checksum-valid IBANs,
    labelled bank account numbers (`A/c No`, `Account Number`, `Konto` …; the label is kept),
    and 13–19 digit card numbers (network prefix 2–6 and Luhn-valid, found even inside longer
@@ -389,7 +393,7 @@ processor redacts by key name and by the same bank/card patterns).
 │   ├── normalization.py     ✅ identity keys + amount/date/currency parsers
 │   ├── pipeline.py          ✅ intake → extraction → matching (graph-free core)
 │   ├── logging.py           ✅ structlog JSON + secret scrubbing processor
-│   ├── documents/           ✅ reader.py picks pdf.py (pdfplumber) or docx.py (stdlib) + intake validation
+│   ├── documents/           ✅ reader.py picks pdf.py (pdfplumber), docx.py (stdlib) or images.py + ocr.py (Pillow, Tesseract)
 │   ├── security/            ✅ redaction.py, injection.py
 │   ├── llm/                 ✅ base.py (StructuredLLM protocol), prompts.py, scripted.py,
 │   │                           provider.py (OpenAI adapter), client.py (ResilientLLM),

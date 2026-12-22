@@ -50,7 +50,7 @@ log = structlog.get_logger(__name__)
 
 PIPELINE_VERSION = "p4.1"
 """Bump when prompts or matching rules change: identical documents then start a new run."""
-INTAKE_VERSION = "docx"
+INTAKE_VERSION = "ocr"
 """Bump when intake accepts or reads files differently: a file that was rejected before
 must start a new run instead of returning the old rejection."""
 
@@ -79,7 +79,7 @@ class RunLimits:
     gets its own time window: time spent waiting for the human is not counted."""
 
     token_budget: int = 60_000
-    timeout_s: float = 180.0
+    timeout_s: float = 300.0
 
     @classmethod
     def from_settings(cls, settings: Settings) -> RunLimits:

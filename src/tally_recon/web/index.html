@@ -107,20 +107,20 @@
       <section class="ruled" id="upload" aria-labelledby="upload-title">
         <div class="ruled-head">
           <h2 id="upload-title">Upload your own</h2>
-          <p class="muted">PDF or Word (.docx) files with real text; scans and photos can't be read yet. A missing purchase order or goods receipt is reported as a finding, not an error.</p>
+          <p class="muted">PDF, Word (.docx), or a photo or scan (JPG, PNG, PDF). Values read from a picture always need your check before the run can finish. A missing purchase order or goods receipt is reported as a finding, not an error.</p>
         </div>
         <form class="upload" id="upload-form" novalidate>
           <label class="file-row">
             <span class="file-label">Invoice <span class="req">required</span></span>
-            <input type="file" name="invoice" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+            <input type="file" name="invoice" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" required>
           </label>
           <label class="file-row">
             <span class="file-label">Purchase order</span>
-            <input type="file" name="purchase_order" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <input type="file" name="purchase_order" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">
           </label>
           <label class="file-row">
             <span class="file-label">Goods receipt note</span>
-            <input type="file" name="goods_receipt" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <input type="file" name="goods_receipt" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">
           </label>
           <p class="muted small" id="upload-limits"></p>
           <div class="form-row">
