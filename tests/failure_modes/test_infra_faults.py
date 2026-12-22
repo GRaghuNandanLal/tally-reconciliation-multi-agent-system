@@ -3,6 +3,8 @@ and never leaking SQL, DSNs or secrets into errors."""
 
 from __future__ import annotations
 
+import asyncio
+import threading
 from collections.abc import AsyncIterator
 from typing import Any
 from uuid import uuid4
@@ -106,9 +108,15 @@ async def test_startup_gives_up_after_bounded_retries(monkeypatch: pytest.Monkey
     sleeps = Sleeps()
     monkeypatch.setattr("tally_recon.persistence.db.asyncio.sleep", sleeps)
     engine = create_async_engine("sqlite+aiosqlite:////nonexistent-dir/x/y.db")
+    before = set(threading.enumerate())
     with capture_logs() as logs, pytest.raises(DatabaseUnavailableError, match="3 attempts"):
         await connect_with_retry(engine, retries=3, backoff_s=0.5)
     await engine.dispose()
+    # After a failed connect, aiosqlite stops its worker thread without waiting for it. A
+    # worker that outlives this test's event loop crashes, and the next test is blamed.
+    for worker in set(threading.enumerate()) - before:
+        if "_connection_worker_thread" in worker.name:
+            await asyncio.to_thread(worker.join, 5)
     assert sleeps.calls == [0.5, 1.0]
     assert [e["attempt"] for e in logs if e["event"] == "db.connect_failed"] == [1, 2, 3]
 
