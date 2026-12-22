@@ -10,12 +10,14 @@ from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 
 import httpx
 
 from tally_recon.api.app import create_app
 from tally_recon.config import Settings, load_settings
 from tally_recon.runtime import Runtime
+from tally_recon.schemas.run import RunEventType
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "http://localhost:8000"
@@ -67,7 +69,15 @@ class Api:
     async def sample_to_review(self, sample_id: str = "08_multiple_issues") -> dict[str, Any]:
         created = await self.client.post(f"/api/runs/samples/{sample_id}")
         assert created.status_code == 202, created.text
-        return await self.wait_for(created.json()["run_id"], "awaiting_approval")
+        run = await self.wait_for(created.json()["run_id"], "awaiting_approval")
+        # The status is committed just before its event. Wait for the event too, so a test
+        # never sees it arrive late.
+        async with asyncio.timeout(20):
+            while True:
+                events = await self.runtime.store.list_events(UUID(run["run_id"]))
+                if any(e.type is RunEventType.AWAITING_APPROVAL for e in events):
+                    return run
+                await asyncio.sleep(0.01)
 
     async def decide_all(self, run: dict[str, Any], **body: Any) -> None:
         for item in run["review_items"]:
