@@ -16,7 +16,8 @@ from dataclasses import dataclass
 import structlog
 
 from tally_recon.config import Settings
-from tally_recon.documents.pdf import PdfLimits, read_pdf
+from tally_recon.documents.base import DocumentLimits
+from tally_recon.documents.reader import read_document
 from tally_recon.errors import DocumentError, PromptInjectionDetected
 from tally_recon.schemas.common import DocumentType
 from tally_recon.schemas.documents import IntakeDocument, IntakeStatus
@@ -35,8 +36,8 @@ class Upload:
     data: bytes
 
 
-def limits_from(settings: Settings) -> PdfLimits:
-    return PdfLimits(
+def limits_from(settings: Settings) -> DocumentLimits:
+    return DocumentLimits(
         max_bytes=settings.max_upload_bytes,
         max_pages=settings.max_pages,
         max_chars=settings.max_text_chars,
@@ -46,11 +47,11 @@ def limits_from(settings: Settings) -> PdfLimits:
 def sanitize_filename(name: str) -> str:
     """Display-only name: basename, safe characters, bounded length."""
     base = name.replace("\\", "/").rsplit("/", 1)[-1]
-    cleaned = _UNSAFE_FILENAME.sub("_", base).strip(" .") or "document.pdf"
+    cleaned = _UNSAFE_FILENAME.sub("_", base).strip(" .") or "document"
     return cleaned[:100]
 
 
-def intake_document(upload: Upload, limits: PdfLimits) -> IntakeDocument:
+def intake_document(upload: Upload, limits: DocumentLimits) -> IntakeDocument:
     def document(**fields: object) -> IntakeDocument:
         return IntakeDocument.model_validate(
             {
@@ -63,35 +64,37 @@ def intake_document(upload: Upload, limits: PdfLimits) -> IntakeDocument:
         )
 
     try:
-        pdf = read_pdf(upload.data, limits)
+        content = read_document(upload.data, limits)
     except DocumentError as exc:
         log.info("intake.rejected", doc_type=upload.doc_type, code=exc.code, detail=exc.detail)
         return document(page_count=0, status=IntakeStatus.REJECTED, error=exc.to_info())
 
-    redacted = redact(pdf.text)
+    redacted = redact(content.text)
     scanned = scan(redacted.text)
-    if scanned.findings:
-        flagged = PromptInjectionDetected(f"rules={sorted({f.rule_id for f in scanned.findings})}")
+    # Hidden text never reaches the model, but an attack in it is still reported.
+    findings = scanned.findings + scan(content.hidden_text).findings
+    if findings:
+        flagged = PromptInjectionDetected(f"rules={sorted({f.rule_id for f in findings})}")
         log.warning(
             "intake.prompt_injection",
             doc_type=upload.doc_type,
             code=flagged.code,
             detail=flagged.detail,
-            lines=len({f.line_no for f in scanned.findings}),
+            count=len(findings),
         )
     return document(
-        page_count=pdf.page_count,
+        page_count=content.page_count,
         status=IntakeStatus.ACCEPTED,
         sanitized_text=scanned.text,
         redactions=redacted.redactions,
-        injection_findings=scanned.findings,
+        injection_findings=findings,
     )
 
 
 async def intake_all(
-    uploads: list[Upload], limits: PdfLimits
+    uploads: list[Upload], limits: DocumentLimits
 ) -> dict[DocumentType, IntakeDocument]:
-    """Run intake for every upload concurrently (PDF parsing is CPU-bound: use threads)."""
+    """Run intake for every upload concurrently (parsing is CPU-bound: use threads)."""
     results = await asyncio.gather(
         *(asyncio.to_thread(intake_document, upload, limits) for upload in uploads)
     )

@@ -27,7 +27,7 @@ from tally_recon.agents.extraction import extract_all
 from tally_recon.agents.intake import Upload, intake_all
 from tally_recon.agents.matching import match_documents
 from tally_recon.agents.verifier import verify_analysis
-from tally_recon.documents.pdf import PdfLimits
+from tally_recon.documents.base import DocumentLimits
 from tally_recon.errors import ErrorInfo, InternalError, RunStateConflictError
 from tally_recon.llm.base import StructuredLLM
 from tally_recon.normalization import vendor_key
@@ -53,7 +53,7 @@ class RunContext:
 class Deps:
     llm: StructuredLLM
     store: Store
-    limits: PdfLimits
+    limits: DocumentLimits
     tolerances: MatchTolerances
     tracer: Tracer = field(default_factory=LogTracer)
     samples: SampleLibrary | None = None

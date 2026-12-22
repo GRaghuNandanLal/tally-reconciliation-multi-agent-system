@@ -9,6 +9,7 @@ import pytest
 
 from tally_recon.api.routes import BUDGET_NOTICE, FALLBACK_SAMPLE, REVIEWER_COOKIE
 from tally_recon.llm.replay import ReplayLLM
+from tests.docx_factory import make_docx
 from tests.failure_modes.fake_openai import FakeOpenAI, error, times
 from tests.http_support import Api, SettingsFactory, assert_error_shape, serve
 from tests.support import MULTI, PRICE, uploads
@@ -243,6 +244,16 @@ async def test_upload_rejects_extra_parts(api: Api) -> None:
     assert_error_shape(too_many, 422, "REQUEST_VALIDATION_FAILED")
     with_field = await api.client.post("/api/runs", files=files, data={"note": "hi"})
     assert_error_shape(with_field, 422, "REQUEST_VALIDATION_FAILED")
+
+
+async def test_word_upload_is_accepted(api: Api) -> None:
+    files = files_for(PRICE)
+    files["goods_receipt"] = ("grn.docx", make_docx(), "application/octet-stream")
+    run = await api.wait_for(
+        (await api.client.post("/api/runs", files=files)).json()["run_id"], "awaiting_approval"
+    )
+    grn = next(d for d in run["documents"] if d["doc_type"] == "goods_receipt")
+    assert (grn["status"], grn["error"], grn["page_count"]) == ("accepted", None, 0)
 
 
 async def test_upload_of_an_unsupported_file_is_reported_per_document(api: Api) -> None:

@@ -21,7 +21,7 @@ from tally_recon.agents.normalize import (
     normalize_purchase_order,
 )
 from tally_recon.config import load_settings
-from tally_recon.documents.pdf import PdfLimits
+from tally_recon.documents.base import DocumentLimits
 from tally_recon.errors import (
     ErrorCode,
     LLMInvalidOutput,
@@ -44,7 +44,7 @@ from tally_recon.schemas.llm import LLMGoodsReceipt, LLMInvoice, LLMPurchaseOrde
 from tests.builders import SHA, f, wire_grn, wire_invoice, wire_line, wire_po
 from tests.pdf_factory import make_pdf
 
-LIMITS = PdfLimits(max_bytes=200_000, max_pages=3, max_chars=20_000)
+LIMITS = DocumentLimits(max_bytes=200_000, max_pages=3, max_chars=20_000)
 
 
 # --------------------------------------------------------------------------- #
@@ -112,7 +112,7 @@ async def test_intake_all_isolates_failures() -> None:
         ("../../etc/passwd", "passwd"),
         ("C:\\Users\\me\\inv 01.pdf", "inv 01.pdf"),
         ("<script>.pdf", "_script_.pdf"),
-        ("...", "document.pdf"),
+        ("...", "document"),
         ("a" * 300 + ".pdf", "a" * 100),
     ],
 )
@@ -124,7 +124,7 @@ def test_limits_from_settings() -> None:
     settings = load_settings(
         _env_file=None, llm_provider="mock", max_upload_bytes=1000, max_pages=2, max_text_chars=5000
     )
-    assert limits_from(settings) == PdfLimits(max_bytes=1000, max_pages=2, max_chars=5000)
+    assert limits_from(settings) == DocumentLimits(max_bytes=1000, max_pages=2, max_chars=5000)
 
 
 # --------------------------------------------------------------------------- #

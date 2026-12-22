@@ -30,7 +30,7 @@
           <p class="eyebrow">Accounts payable · three-way match</p>
           <h1>Check a supplier invoice against its purchase order and goods receipt, then decide each mismatch yourself.</h1>
           <p class="lede">
-            Upload the three PDFs. A model reads the fields; plain Python does the matching and
+            Upload the three documents. A model reads the fields; plain Python does the matching and
             the arithmetic, so a price more than 2% off the PO, or a quantity billed but never
             received, is caught the same way every time. For each mismatch a second model
             writes a short explanation, which is checked against the matcher's numbers before
@@ -75,7 +75,7 @@
           <p class="muted">Which steps call a model and which are plain code. A model never decides whether something matches.</p>
         </div>
         <div class="flow" role="img" aria-label="Pipeline: intake (code), extraction (model), matching (code), analyst (model) checked by verifier (code), approval gate (person), communication (model, draft only), audit trail (code).">
-<pre class="flow-diagram">  PDFs
+<pre class="flow-diagram">  files
    │
    ▼
  intake ──────────▶ extraction ───────▶ matching ──────────▶ analyst ◀────▶ verifier
@@ -107,20 +107,20 @@
       <section class="ruled" id="upload" aria-labelledby="upload-title">
         <div class="ruled-head">
           <h2 id="upload-title">Upload your own</h2>
-          <p class="muted">PDFs with a text layer. A missing purchase order or goods receipt is reported as a finding, not an error.</p>
+          <p class="muted">PDF or Word (.docx) files with real text; scans and photos can't be read yet. A missing purchase order or goods receipt is reported as a finding, not an error.</p>
         </div>
         <form class="upload" id="upload-form" novalidate>
           <label class="file-row">
             <span class="file-label">Invoice <span class="req">required</span></span>
-            <input type="file" name="invoice" accept="application/pdf,.pdf" required>
+            <input type="file" name="invoice" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
           </label>
           <label class="file-row">
             <span class="file-label">Purchase order</span>
-            <input type="file" name="purchase_order" accept="application/pdf,.pdf">
+            <input type="file" name="purchase_order" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
           </label>
           <label class="file-row">
             <span class="file-label">Goods receipt note</span>
-            <input type="file" name="goods_receipt" accept="application/pdf,.pdf">
+            <input type="file" name="goods_receipt" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
           </label>
           <p class="muted small" id="upload-limits"></p>
           <div class="form-row">

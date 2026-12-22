@@ -115,7 +115,7 @@ Notes on the graph:
 
 ```mermaid
 flowchart LR
-    PDF[PDF bytes] -->|pdfplumber| T[raw text]
+    PDF[PDF or .docx bytes] -->|pdfplumber / docx reader| T[raw text]
     T -->|redact + neutralise| ID[IntakeDocument<br/>sanitized_text]
     ID -->|LLM structured output| W[LLMInvoice / LLMPurchaseOrder / LLMGoodsReceipt<br/>strings + confidence]
     W -->|normalize: Decimal, date, ISO currency| N[Invoice / PurchaseOrder / GoodsReceipt]
@@ -314,8 +314,11 @@ otherwise falls back to the system's own grotesk and monospace faces.
 
 Uploaded documents are untrusted input (rule 6). Defence in depth:
 
-1. **Intake validation**: magic bytes (`%PDF-`), size checked from `Content-Length` *and* while
-   streaming, page count, encrypted PDFs, text presence, text length.
+1. **Intake validation**: type decided by content (PDF header, or a zip whose main part is
+   a Word document), size checked from `Content-Length` *and* while
+   streaming, page count, encrypted files, text presence, text length. Word files are
+   unpacked in memory under a hard cap; macros, DTDs and external links are never used.
+   Hidden Word text is screened and reported but never sent to the model.
 2. **Redaction before any LLM call** (`security/redaction.py`): checksum-valid IBANs,
    labelled bank account numbers (`A/c No`, `Account Number`, `Konto` …; the label is kept),
    and 13–19 digit card numbers (network prefix 2–6 and Luhn-valid, found even inside longer
@@ -386,7 +389,7 @@ processor redacts by key name and by the same bank/card patterns).
 │   ├── normalization.py     ✅ identity keys + amount/date/currency parsers
 │   ├── pipeline.py          ✅ intake → extraction → matching (graph-free core)
 │   ├── logging.py           ✅ structlog JSON + secret scrubbing processor
-│   ├── documents/           ✅ pdf.py: pdfplumber reading + intake validation
+│   ├── documents/           ✅ reader.py picks pdf.py (pdfplumber) or docx.py (stdlib) + intake validation
 │   ├── security/            ✅ redaction.py, injection.py
 │   ├── llm/                 ✅ base.py (StructuredLLM protocol), prompts.py, scripted.py,
 │   │                           provider.py (OpenAI adapter), client.py (ResilientLLM),

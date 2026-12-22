@@ -173,7 +173,7 @@ def build_router(settings: Settings) -> APIRouter:
         purchase_order: UploadFile | None = None,
         goods_receipt: UploadFile | None = None,
     ) -> RunCreated:
-        """Upload the documents (PDF). The invoice is required; a missing PO or GRN is
+        """Upload the documents (PDF or Word .docx). The invoice is required; a missing PO or GRN is
         itself reported as a finding."""
         if rt.live_llm and settings.demo_mode and FALLBACK_SAMPLE in rt.samples:
             spent = await rt.store.spend_since(utc_midnight(datetime.now(UTC)))
@@ -185,7 +185,7 @@ def build_router(settings: Settings) -> APIRouter:
             DocumentType.GOODS_RECEIPT: goods_receipt,
         }
         uploads = [
-            Upload(doc_type, f.filename or f"{doc_type.value}.pdf", await f.read())
+            Upload(doc_type, f.filename or doc_type.value, await f.read())
             for doc_type, f in files.items()
             if f is not None
         ]

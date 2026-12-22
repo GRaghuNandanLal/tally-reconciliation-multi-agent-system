@@ -11,7 +11,7 @@ from datagen.build import BuiltSet, build_set
 from generate_data import DEFAULT_SEED, DEMO_SPECS
 from tally_recon.agents.intake import Upload
 from tally_recon.audit import verify_chain
-from tally_recon.documents.pdf import PdfLimits
+from tally_recon.documents.base import DocumentLimits
 from tally_recon.errors import ErrorCode
 from tally_recon.graph.build import build_graph
 from tally_recon.graph.checkpoint import open_checkpointer
@@ -26,7 +26,7 @@ from tally_recon.schemas.review import DecisionInput, ReviewerChoice, ReviewItem
 from tally_recon.schemas.run import RunEventType, RunState, RunStatus
 from tally_recon.service import RunLimits, RunService
 
-LIMITS = PdfLimits(max_bytes=5_000_000, max_pages=10, max_chars=200_000)
+LIMITS = DocumentLimits(max_bytes=5_000_000, max_pages=10, max_chars=200_000)
 CLEAN, PRICE, SHORT, DUPLICATE, MISSING_GRN, NOT_ON_PO, INJECTION, MULTI = range(8)
 
 
@@ -53,7 +53,7 @@ async def open_service(
     db_url: str,
     llm: StructuredLLM,
     *,
-    limits: PdfLimits = LIMITS,
+    limits: DocumentLimits = LIMITS,
     run_limits: RunLimits | None = None,
     tracer: Tracer | None = None,
     store: Store | None = None,

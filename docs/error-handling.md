@@ -34,13 +34,13 @@ cannot silently fall out of date.
 | `RouteNotFoundError` | `NOT_FOUND` | 404 | no | Unknown URL | Standard error shape |
 | `MethodNotAllowedError` | `METHOD_NOT_ALLOWED` | 405 | no | Wrong HTTP method | Standard error shape |
 | *`DocumentError`* | | | | | Scoped to one document; others continue |
-| `UnsupportedDocumentTypeError` | `DOC_UNSUPPORTED_TYPE` | 415 | no | Not a PDF by magic bytes (extension ignored) | Document rejected at intake |
+| `UnsupportedDocumentTypeError` | `DOC_UNSUPPORTED_TYPE` | 415 | no | Not a PDF or `.docx` by content (extension ignored); legacy `.doc`, macro-enabled and other Office files | Document rejected at intake |
 | `DocumentTooLargeError` | `DOC_TOO_LARGE` | 413 | no | `Content-Length` or streamed bytes exceed `MAX_UPLOAD_BYTES` | Rejected **before** the body is fully read |
 | `TooManyPagesError` | `DOC_TOO_MANY_PAGES` | 422 | no | Pages > `MAX_PAGES` | Rejected at intake |
 | `DocumentTextTooLongError` | `DOC_TEXT_TOO_LONG` | 422 | no | Extracted chars > `MAX_TEXT_CHARS` | Rejected at intake (no silent truncation) |
-| `CorruptDocumentError` | `DOC_CORRUPT` | 422 | no | pdfplumber cannot parse | Rejected at intake |
-| `EncryptedDocumentError` | `DOC_PASSWORD_PROTECTED` | 422 | no | PDF is encrypted | Rejected at intake |
-| `NoExtractableTextError` | `DOC_NO_TEXT` | 422 | no | No text layer (scanned image) | Rejected at intake; OCR is out of scope |
+| `CorruptDocumentError` | `DOC_CORRUPT` | 422 | no | The PDF or Word parser cannot read it, or it trips a safety limit | Rejected at intake |
+| `EncryptedDocumentError` | `DOC_PASSWORD_PROTECTED` | 422 | no | PDF or Office file is encrypted | Rejected at intake |
+| `NoExtractableTextError` | `DOC_NO_TEXT` | 422 | no | No text (scan, photo, picture pasted into Word) | Rejected at intake; OCR is out of scope |
 | `EmptyDocumentError` | `DOC_EMPTY` | 422 | no | Zero bytes or zero pages | Rejected at intake |
 | *`ExtractionError`* | | | | | |
 | `ExtractionFailedError` | `EXTRACTION_FAILED` | 422 | no | Valid output but unusable (e.g. no line items, every key field null) | Document → `processing_failed` exception |
@@ -218,6 +218,22 @@ and the `ValueError`, `KeyError`, `TypeError`, `IndexError`, `AttributeError`,
 otherwise `DOC_CORRUPT`. Fewer than 20 non-space characters → `DOC_NO_TEXT` (scans; no
 OCR); more than `MAX_TEXT_CHARS` → `DOC_TEXT_TOO_LONG`. PDFs encrypted with only an owner
 password open normally and are processed.
+
+### 5.2 Word parsing failures
+
+`documents/reader.py` picks the reader from the first bytes, never the filename.
+`documents/docx.py` uses only the standard library (`zipfile`, `expat`), in memory:
+
+| Condition | Code |
+|---|---|
+| Zip that is not an Office file; spreadsheet; macro-enabled file; legacy `.doc`; embedded foreign document | `DOC_UNSUPPORTED_TYPE` |
+| Password-protected (Office encryption or an encrypted zip entry) | `DOC_PASSWORD_PROTECTED` |
+| Damaged zip or XML; duplicate entry names; a DTD; over 2,000 entries; over 10 MiB unpacked | `DOC_CORRUPT` |
+| Fewer than 20 visible characters | `DOC_NO_TEXT` |
+| More than `MAX_TEXT_CHARS` | `DOC_TEXT_TOO_LONG` |
+
+Word files have no fixed pages, so `MAX_PAGES` does not apply (`page_count` is 0) and the
+text limit bounds them instead.
 
 ## 6. Verifier rules
 

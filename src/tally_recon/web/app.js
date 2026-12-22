@@ -158,7 +158,7 @@ function renderStart() {
     : "Model responses are replayed from a recording, so a sample costs nothing to run. Intake, matching, verification, approval and the audit trail run for real every time.";
   renderHistory();
   const mb = (state.config.max_upload_bytes / (1024 * 1024)).toFixed(0);
-  $("upload-limits").textContent = `PDF only, up to ${mb} MB and ${state.config.max_pages} pages per file. ${state.config.rate_limit_runs_per_minute} runs per minute per visitor.`;
+  $("upload-limits").textContent = `PDF or Word (.docx), up to ${mb} MB per file; PDFs up to ${state.config.max_pages} pages. ${state.config.rate_limit_runs_per_minute} runs per minute per visitor.`;
 }
 
 async function startSample(sampleId, button) {
@@ -181,7 +181,7 @@ async function submitUpload(event) {
     if (input.files.length) data.append(input.name, input.files[0]);
   }
   if (!data.has("invoice")) {
-    $("upload-error").textContent = "Choose at least the invoice PDF.";
+    $("upload-error").textContent = "Choose at least the invoice.";
     return;
   }
   const button = form.querySelector("button[type=submit]");
@@ -436,7 +436,7 @@ function renderDocuments(run) {
       const redacted = Object.entries(doc.redacted ?? {});
       return h("article", { class: "doc" },
         h("header", {}, h("h3", { text: label("docs", doc.doc_type) }), badge),
-        h("div", { class: "filename", text: `${doc.filename} · ${doc.page_count} page(s)` }),
+        h("div", { class: "filename", text: doc.page_count ? `${doc.filename} · ${doc.page_count} page(s)` : doc.filename }),
         fields,
         doc.error ? h("p", { class: "alert bad", text: doc.error.message }) : null,
         outcome?.error ? h("p", { class: "alert bad", text: outcome.error.message }) : null,

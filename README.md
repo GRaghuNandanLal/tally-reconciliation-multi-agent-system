@@ -59,7 +59,7 @@ it.
 
 | Agent | Uses an LLM | What it does |
 |---|---|---|
-| **Intake & Security** | no | Checks PDF magic bytes, size (before the body is read), pages, encryption and text layer. Redacts IBANs, account and card numbers. Replaces suspected instructions to an AI with a marker and raises a finding for the reviewer. |
+| **Intake & Security** | no | Accepts PDF and Word (`.docx`), decided by content, not filename. Checks size (before the body is read), pages, encryption and text. Redacts IBANs, account and card numbers. Replaces suspected instructions to an AI with a marker and raises a finding for the reviewer. |
 | **Extraction** | yes | One structured-output call per document, run concurrently. The model transcribes strings with a confidence per field; Python parses every number and date. |
 | **Matching** | no | Pairs lines by normalised SKU and checks price (±2%), quantity (exact), arithmetic, currency, PO references, missing GRN, items not on the PO, duplicate invoices against vendor history, and more. A root-cause finding suppresses the checks that would only repeat it, and records that it did. |
 | **Exception Analyst** | yes | Explains each finding, rates severity and recommends an action. It may cite only facts the matcher produced. |
@@ -249,7 +249,7 @@ The public demo has these protections:
 - **Synthetic data, one author.** The generator, its templates and the pipeline were written together. Real supplier documents are messier: scans, unusual layouts, multi-page tables.
 - **Small counts.** Several rows rest on single-digit support, where one set moves a rate by over ten points. Read the counts, not just the percentages.
 - **Optimistic injection results.** The held-out injection texts were never used for tuning, but the detector's author wrote them, so a determined attacker would do better than the block rate suggests.
-- **Text PDFs only.** There is no OCR for scanned documents, and no currency conversion: a currency mismatch is flagged, not converted. Tax rates are not checked, only tax arithmetic.
+- **Text documents only.** PDFs and Word files need real text: there is no OCR for scans or photos. The evaluation covers PDFs, not Word files. There is also no currency conversion: a currency mismatch is flagged, not converted. Tax rates are not checked, only tax arithmetic.
 - **One process.** Runs execute in-process with asyncio. Scaling out would need a job queue and a shared event channel.
 - **Free hosting.** The service sleeps when idle and takes about a minute to wake. The free database expires 30 days after creation.
 

@@ -10,27 +10,23 @@ from __future__ import annotations
 import io
 import struct
 import zlib
-from dataclasses import dataclass
 
 import pdfplumber
 from pdfminer.pdfdocument import PDFEncryptionError, PDFPasswordIncorrect
 from pdfminer.psexceptions import PSException
 from pdfplumber.utils.exceptions import PdfminerException
 
+from tally_recon.documents.base import DocumentLimits, DocumentText, check_size, check_text
 from tally_recon.errors import (
     CorruptDocumentError,
-    DocumentTextTooLongError,
-    DocumentTooLargeError,
     EmptyDocumentError,
     EncryptedDocumentError,
-    NoExtractableTextError,
     TooManyPagesError,
     UnsupportedDocumentTypeError,
 )
 
 PDF_MAGIC = b"%PDF-"
 MAGIC_SEARCH_WINDOW = 1024  # the PDF spec allows leading junk before the header
-MIN_TEXT_CHARS = 20  # below this a "text" layer is noise (page numbers, stray marks)
 
 # pdfplumber wraps most parser failures in PdfminerException, but malformed content
 # streams can still surface raw errors during text extraction. These are the known
@@ -49,29 +45,13 @@ _PARSER_FAILURES: tuple[type[BaseException], ...] = (
 )
 
 
-@dataclass(frozen=True)
-class PdfLimits:
-    max_bytes: int
-    max_pages: int
-    max_chars: int
-
-
-@dataclass(frozen=True)
-class PdfText:
-    page_count: int
-    text: str
-
-
 def _is_encryption_failure(exc: BaseException) -> bool:
     cause = exc.args[0] if isinstance(exc, PdfminerException) and exc.args else exc
     return isinstance(cause, PDFPasswordIncorrect | PDFEncryptionError)
 
 
-def read_pdf(data: bytes, limits: PdfLimits) -> PdfText:
-    if not data:
-        raise EmptyDocumentError("zero-byte upload")
-    if len(data) > limits.max_bytes:
-        raise DocumentTooLargeError(f"size={len(data)} max={limits.max_bytes}")
+def read_pdf(data: bytes, limits: DocumentLimits) -> DocumentText:
+    check_size(data, limits)
     if PDF_MAGIC not in data[:MAGIC_SEARCH_WINDOW]:
         raise UnsupportedDocumentTypeError("missing %PDF- header")
 
@@ -91,9 +71,4 @@ def read_pdf(data: bytes, limits: PdfLimits) -> PdfText:
             raise EncryptedDocumentError("pdf requires a password") from exc
         raise CorruptDocumentError(f"parser failure: {type(exc).__name__}") from exc
 
-    text = "\n".join(pages).strip()
-    if sum(not ch.isspace() for ch in text) < MIN_TEXT_CHARS:
-        raise NoExtractableTextError(f"text_chars={len(text)} pages={page_count}")
-    if len(text) > limits.max_chars:
-        raise DocumentTextTooLongError(f"chars={len(text)} max={limits.max_chars}")
-    return PdfText(page_count=page_count, text=text)
+    return DocumentText(page_count=page_count, text=check_text("\n".join(pages), limits))

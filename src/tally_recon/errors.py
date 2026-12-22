@@ -204,7 +204,7 @@ class DocumentError(AppError, abstract=True):
 class UnsupportedDocumentTypeError(DocumentError):
     code = ErrorCode.DOC_UNSUPPORTED_TYPE
     http_status = 415
-    default_message = "Only PDF files are supported."
+    default_message = "Only PDF and Word (.docx) files are supported."
 
 
 class DocumentTooLargeError(DocumentError):
@@ -225,18 +225,19 @@ class DocumentTextTooLongError(DocumentError):
 
 class CorruptDocumentError(DocumentError):
     code = ErrorCode.DOC_CORRUPT
-    default_message = "The file could not be read. It may be damaged or not a real PDF."
+    default_message = "The file could not be read. It may be damaged."
 
 
 class EncryptedDocumentError(DocumentError):
     code = ErrorCode.DOC_PASSWORD_PROTECTED
-    default_message = "The PDF is password-protected. Upload an unlocked copy."
+    default_message = "The file is password-protected. Upload an unlocked copy."
 
 
 class NoExtractableTextError(DocumentError):
     code = ErrorCode.DOC_NO_TEXT
     default_message = (
-        "No readable text was found. Scanned documents are not supported; upload a text-based PDF."
+        "No readable text was found. Scans and photos are not supported; "
+        "upload a text-based PDF or Word file."
     )
 
 

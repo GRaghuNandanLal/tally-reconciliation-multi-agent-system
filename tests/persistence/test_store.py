@@ -150,14 +150,14 @@ async def test_invoice_history_round_trips_exact_decimals(store: Store) -> None:
 
 async def test_document_metadata_only(store: Store, db_url: str) -> None:
     from tally_recon.agents.intake import Upload, intake_document
-    from tally_recon.documents.pdf import PdfLimits
+    from tally_recon.documents.base import DocumentLimits
     from tally_recon.schemas.common import DocumentType
     from tests.pdf_factory import make_pdf
 
     run_id = await new_run(store)
     doc = intake_document(
         Upload(doc_type=DocumentType.INVOICE, filename="inv.pdf", data=make_pdf(["Invoice INV-1"])),
-        PdfLimits(max_bytes=1_000_000, max_pages=5, max_chars=50_000),
+        DocumentLimits(max_bytes=1_000_000, max_pages=5, max_chars=50_000),
     )
     await store.save_documents(run_id, [doc])
     await store.save_documents(run_id, [doc])  # replace, not duplicate

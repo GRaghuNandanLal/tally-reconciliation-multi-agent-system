@@ -50,6 +50,9 @@ log = structlog.get_logger(__name__)
 
 PIPELINE_VERSION = "p4.1"
 """Bump when prompts or matching rules change: identical documents then start a new run."""
+INTAKE_VERSION = "docx"
+"""Bump when intake accepts or reads files differently: a file that was rejected before
+must start a new run instead of returning the old rejection."""
 
 _UNSAFE_ACTOR = re.compile(r"[^A-Za-z0-9_.\-]")
 
@@ -58,7 +61,7 @@ Graph = CompiledStateGraph[RunState, RunContext, RunState, RunState]
 
 def idempotency_key(uploads: Sequence[Upload]) -> str:
     parts = sorted(f"{u.doc_type.value}:{hashlib.sha256(u.data).hexdigest()}" for u in uploads)
-    return hashlib.sha256("|".join([PIPELINE_VERSION, *parts]).encode()).hexdigest()
+    return hashlib.sha256("|".join([PIPELINE_VERSION, INTAKE_VERSION, *parts]).encode()).hexdigest()
 
 
 def reviewer_actor(reviewer: str) -> str:

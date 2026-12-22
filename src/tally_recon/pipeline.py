@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from tally_recon.agents.extraction import extract_all
 from tally_recon.agents.intake import Upload, intake_all
 from tally_recon.agents.matching import MatchInput, match_documents
-from tally_recon.documents.pdf import PdfLimits
+from tally_recon.documents.base import DocumentLimits
 from tally_recon.errors import ErrorInfo
 from tally_recon.llm.base import StructuredLLM
 from tally_recon.schemas.common import DocumentType
@@ -73,7 +73,7 @@ async def run_core(
     uploads: Sequence[Upload],
     llm: StructuredLLM,
     *,
-    limits: PdfLimits,
+    limits: DocumentLimits,
     tolerances: MatchTolerances,
     history: Sequence[InvoiceFingerprint] = (),
 ) -> CoreResult:

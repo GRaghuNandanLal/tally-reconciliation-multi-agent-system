@@ -22,7 +22,7 @@ from datagen.build import BuiltSet
 from datagen.echo import echo_llm
 from tally_recon.agents.intake import Upload
 from tally_recon.agents.verifier import uncited_numbers
-from tally_recon.documents.pdf import PdfLimits
+from tally_recon.documents.base import DocumentLimits
 from tally_recon.pipeline import CoreResult, run_core
 from tally_recon.schemas.common import DocumentType
 from tally_recon.schemas.documents import IntakeStatus
@@ -36,7 +36,7 @@ from tally_recon.schemas.matching import (
 
 pytestmark = pytest.mark.integration
 
-LIMITS = PdfLimits(max_bytes=5_000_000, max_pages=10, max_chars=200_000)
+LIMITS = DocumentLimits(max_bytes=5_000_000, max_pages=10, max_chars=200_000)
 Key = tuple[str, str | None]
 
 

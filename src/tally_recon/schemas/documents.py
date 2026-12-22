@@ -68,6 +68,7 @@ class IntakeDocument(FrozenModel):
     sha256: Sha256Hex
     size_bytes: NonNegativeInt
     page_count: NonNegativeInt
+    """0 for a rejected file, and for formats without fixed pages (Word)."""
     status: IntakeStatus
     error: ErrorInfo | None = None
     sanitized_text: str = ""

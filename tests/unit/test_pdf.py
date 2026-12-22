@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from tally_recon.documents.pdf import PdfLimits, read_pdf
+from tally_recon.documents.base import DocumentLimits
+from tally_recon.documents.pdf import read_pdf
 from tally_recon.errors import (
     CorruptDocumentError,
     DocumentTextTooLongError,
@@ -16,7 +17,7 @@ from tally_recon.errors import (
 )
 from tests.pdf_factory import make_image_only_pdf, make_pdf
 
-LIMITS = PdfLimits(max_bytes=200_000, max_pages=3, max_chars=5_000)
+LIMITS = DocumentLimits(max_bytes=200_000, max_pages=3, max_chars=5_000)
 
 
 def test_reads_text_and_page_count() -> None:
